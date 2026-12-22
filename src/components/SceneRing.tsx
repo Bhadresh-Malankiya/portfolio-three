@@ -42,7 +42,7 @@ export default function SceneRing() {
           <p className="eyebrow">Lately</p>
           <h2 id="ring-heading">Websites you can <em>walk through.</em></h2>
         </div>
-        <p>LazyXI, and a growing set of 3D shop designs for sample brands. Designed, modelled and coded by me.</p>
+        <p>LazyXI, and a growing set of 3D shop designs for sample brands. Design direction, 3D scenes and code by me.</p>
       </header>
       <div className="ring-view" tabIndex={live ? undefined : 0} role="group" aria-label="Recent 3D work">
         <motion.ul className="ring-track" style={live ? { rotateY } : undefined}>
