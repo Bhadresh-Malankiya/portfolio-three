@@ -16,24 +16,7 @@ const routes = [
   "/projects/hey-buddy",
   "/field-guide",
 ];
-const guideLabels = {
-  "/": "The beginning",
-  "/projects": "More to explore",
-  "/field-guide": "For your journey",
-};
-
-async function assertCompanionRendered(page, message) {
-  // Canvas presence alone misses the regression where its fallback side effect
-  // permanently replaced a successfully mounted avatar with the portrait.
-  await page.waitForFunction(() => {
-    const canvas = document.querySelector(".companion-model canvas");
-    return canvas && canvas.width > 0 && canvas.height > 0
-      && !document.querySelector(".companion-fallback");
-  });
-  assert.equal(await page.locator(".companion-model canvas").count(), 1, message);
-  assert.equal(await page.locator(".companion-fallback").count(), 0, `${message}: first 3D frame is ready`);
-}
-
+// The page must stay free of the retired cartoon guide.
 try {
   for (const width of [360, 390, 768, 1024, 1440, 1920]) {
     const context = await browser.newContext({
@@ -49,20 +32,7 @@ try {
       assert.equal(response?.status(), 200, `${route} returns 200`);
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.locator("h1").count(), 1, `${route}: one h1`);
-      const expectedGuide = guideLabels[route] ?? "Inside the work";
-      await page.waitForFunction(
-        (label) => document.querySelector(".builder-companion")?.getAttribute("data-section-label") === label,
-        expectedGuide,
-      );
-      assert.equal(
-        await page.locator(".builder-companion").getAttribute("data-section-label"),
-        expectedGuide,
-        `${width}px ${route}: companion describes the current page`,
-      );
-      assert.equal(await page.locator(".companion-chapter").count(), 0, "the guide has no persistent bottom chat label");
-      if (route === "/" && [390, 1440].includes(width)) {
-        await assertCompanionRendered(page, `${width}px: actual 3D companion renders`);
-      }
+      assert.equal(await page.locator(".builder-companion").count(), 0, `${route}: no floating character`);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > innerWidth + 1,
       );
@@ -174,32 +144,22 @@ try {
   await page.goto(base, { waitUntil: "networkidle" });
   await page.waitForFunction(() => document.querySelectorAll('.chapter-device[data-scene-ready="true"]').length === 2);
   assert.equal(await page.locator(".chapter-device").evaluateAll(stages => stages.every(stage => stage.getBoundingClientRect().top > innerHeight)), true, "both device scenes are warmed before visitors leave the hero");
-  const desktopGuide = page.getByRole("button", { name: "Meet Bhadresh — profile and CV", exact: true });
-  const desktopCard = page.getByRole("dialog", { name: "Bhadresh’s profile card", exact: true });
-  await desktopGuide.hover();
-  await desktopCard.waitFor({ state: "visible" });
-  await desktopGuide.click();
-  assert.equal(await desktopGuide.getAttribute("aria-expanded"), "true", "clicking an already-hovered guide pins its card instead of closing it");
-  await desktopGuide.click();
-  await desktopCard.waitFor({ state: "hidden" });
-  assert.equal(await desktopGuide.getAttribute("aria-expanded"), "false", "second explicit click closes a pinned card");
-  const openingStory = page.getByRole("group", { name: "Explore the opening story", exact: true });
-  await openingStory.getByRole("button", { name: /Make the pieces work/ }).click();
-  await page.waitForFunction(() => document.querySelector("#hero")?.getAttribute("data-act") === "1");
-  await page.getByRole("heading", { name: "Then, something that works.", exact: true }).waitFor();
-  assert.equal(await openingStory.getByRole("button", { name: /Make the pieces work/ }).getAttribute("aria-pressed"), "true", "desktop chapter control scrolls to the build act");
-  assert.equal(await page.locator(".flight-narrative h2").textContent(), "Then, something that works.", "build act presents its story");
-  await openingStory.getByRole("button", { name: /Put it in the world/ }).click();
-  await page.waitForFunction(() => document.querySelector("#hero")?.getAttribute("data-act") === "2");
-  await page.getByRole("heading", { name: "Finally, out in the world.", exact: true }).waitFor();
-  assert.equal(await page.locator(".flight-narrative h2").textContent(), "Finally, out in the world.", "ship act presents its story");
-  await openingStory.getByRole("button", { name: /Find the question/ }).click();
-  await page.waitForFunction(() => document.querySelector("#hero")?.getAttribute("data-act") === "0");
-  await page.getByRole("button", { name: "01 Quzo.ai", exact: true }).click();
+  // Desktop advances the opening story by scrolling; its buttons are phone-only.
+  for (const act of [1, 2, 0]) {
+    await page.evaluate((index) => {
+      const hero = document.querySelector("#hero");
+      window.scrollTo({ top: (hero.offsetHeight - innerHeight) * [0, .5, 1][index], behavior: "instant" });
+    }, act);
+    await page.waitForFunction((index) => document.querySelector("#hero")?.getAttribute("data-act") === String(index), act);
+  }
+  // The system story pins, draws, and moves with its chapter buttons.
+  await page.getByRole("button", { name: "4. AI drafts. A person decides.", exact: true }).click();
+  await page.waitForFunction(() => document.querySelector(".journey")?.dataset.ready === "true" && document.querySelector('.journey-chapters li[data-active="true"] h3')?.textContent?.startsWith("AI drafts"));
+  await page.getByRole("button", { name: "02 Quzo.ai", exact: true }).click();
   await page.waitForFunction(
     () =>
       document
-        .querySelector("#work .chapter-selector button:nth-child(1)")
+        .querySelector("#work .chapter-selector button:nth-child(2)")
         ?.getAttribute("aria-pressed") === "true",
   );
   const quzoScreens = page.getByRole("group", {
@@ -210,7 +170,7 @@ try {
     .getByRole("button", { name: "Screen 2", exact: true })
     .click();
   assert.ok(
-    (await page
+    (await quzoScreens
       .getByRole("button", { name: "Screen 2", exact: true })
       .getAttribute("aria-pressed")) === "true",
     "laptop screen selector works",
@@ -235,7 +195,7 @@ try {
       document.querySelector("#mobile-work .device-canvas")?.dataset.ready ===
       "true",
   );
-  await page.getByRole("link", { name: "about()", exact: true }).click();
+  await page.getByRole("link", { name: "About", exact: true }).click();
   await page.waitForFunction(
     () =>
       document.querySelector("#mobile-work .device-render-stage")?.style.opacity ===
@@ -259,7 +219,7 @@ try {
   await page.getByRole("button", { name: "Open menu", exact: true }).click();
   await page
     .locator("#mobile-navigation")
-    .getByRole("link", { name: "work()", exact: true })
+    .getByRole("link", { name: "Work", exact: true })
     .click();
   assert.equal(
     await page
@@ -273,7 +233,7 @@ try {
     .getByRole("button", { name: "02 Hey Buddy", exact: true })
     .click();
   await page
-    .getByRole("heading", { name: "One tag. A way to connect.", exact: true })
+    .getByRole("heading", { name: "A small companion. A big connection.", exact: true })
     .waitFor();
   assert.ok(
     await page
@@ -332,9 +292,8 @@ try {
     isMobile: true,
   });
   const touchPage = await touchContext.newPage();
-  touchPage.on("pageerror", (error) => errors.push(`touch companion: ${error.message}`));
+  touchPage.on("pageerror", (error) => errors.push(`touch: ${error.message}`));
   await touchPage.goto(base, { waitUntil: "networkidle" });
-  await assertCompanionRendered(touchPage, "touch: actual 3D companion renders");
   const touchChapters = touchPage.getByRole("group", { name: "Explore the opening story", exact: true });
   await touchChapters.getByRole("button", { name: /Make the pieces work/ }).tap();
   await touchPage.waitForFunction(() => document.querySelector("#hero")?.getAttribute("data-act") === "1");
@@ -343,31 +302,7 @@ try {
   await touchPage.waitForFunction(() => document.querySelector("#hero")?.getAttribute("data-act") === "2");
   await touchPage.getByRole("heading", { name: "Finally, out in the world.", exact: true }).waitFor();
   assert.equal(await touchPage.locator(".flight-narrative h2").textContent(), "Finally, out in the world.", "mobile hero updates its story");
-  const companionTrigger = touchPage.getByRole("button", { name: "Meet Bhadresh — profile and CV", exact: true });
-  const identityCard = touchPage.getByRole("dialog", { name: "Bhadresh’s profile card", exact: true });
-  await companionTrigger.tap();
-  await identityCard.waitFor({ state: "visible" });
-  assert.equal(await companionTrigger.getAttribute("aria-expanded"), "true", "first touch opens the ID card");
-  const cardBounds = await identityCard.boundingBox();
-  assert.ok(cardBounds && cardBounds.x >= 0 && cardBounds.y >= 72 && cardBounds.x + cardBounds.width <= 390 && cardBounds.y + cardBounds.height <= 844, "mobile ID card fits below navigation and within the viewport");
-  const cardCV = identityCard.getByRole("link", { name: /Take my CV/ });
-  assert.equal(await cardCV.getAttribute("href"), "/downloads/bhadreshkumar-malankiya-resume.pdf", "ID card links to the downloadable CV");
-  assert.equal(await cardCV.getAttribute("download"), "Bhadreshkumar-Malankiya-Resume.pdf", "ID card provides a download filename");
-  const cardPDF = await touchContext.request.get(new URL(await cardCV.getAttribute("href"), base).href);
-  assert.equal(cardPDF.status(), 200, "ID card CV is reachable");
-  assert.equal((await cardPDF.body()).subarray(0, 5).toString(), "%PDF-", "ID card CV is a real PDF");
-  await companionTrigger.tap();
-  await identityCard.waitFor({ state: "hidden" });
-  assert.equal(await companionTrigger.getAttribute("aria-expanded"), "false", "second touch closes the ID card");
-  await companionTrigger.tap();
-  await identityCard.waitFor({ state: "visible" });
-  await touchPage.keyboard.press("Tab");
-  assert.equal(await identityCard.getByRole("button", { name: "Close profile card", exact: true }).evaluate((el) => el === document.activeElement), true, "Tab reaches the ID card actions from its trigger");
-  await touchPage.keyboard.press("Escape");
-  await identityCard.waitFor({ state: "hidden" });
-  assert.equal(await companionTrigger.evaluate((el) => el === document.activeElement), true, "Escape restores focus to the companion");
-  assert.equal(await companionTrigger.getAttribute("aria-expanded"), "false", "Escape does not immediately reopen the focused card");
-  findings.push({ mode: "touch", heroChapters: true, companionCanvas: true, profileCard: true, cvDownload: true });
+  findings.push({ mode: "touch", heroChapters: true });
   await touchContext.close();
 
   for (const options of [
@@ -384,15 +319,6 @@ try {
       await p.getByRole("heading", { level: 1 }).isVisible(),
       "heading works without motion/JavaScript",
     );
-    if (options.reducedMotion === "reduce") {
-      await assertCompanionRendered(p, "reduced motion: static 3D companion remains available");
-      await p.getByRole("button", { name: "Meet Bhadresh — profile and CV", exact: true }).click();
-      const reducedCard = p.getByRole("dialog", { name: "Bhadresh’s profile card", exact: true });
-      await reducedCard.waitFor({ state: "visible" });
-      assert.ok(await reducedCard.getByRole("link", { name: /Take my CV/ }).isVisible(), "reduced motion keeps the companion CV action available");
-      await p.keyboard.press("Escape");
-      await reducedCard.waitFor({ state: "hidden" });
-    }
     assert.ok(
       await p.getByRole("link", { name: "Explore all 19 projects" }).isVisible(),
       "CTA works without motion/JavaScript",

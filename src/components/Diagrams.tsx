@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import "@/app/scroll-flow.css";
 
 /*
  * Architecture diagrams that can build themselves one step at a time.
@@ -69,43 +70,6 @@ function Frame({ id, label, height, children }: { id: string; label: string; hei
         {children}
       </svg>
     </div>
-  );
-}
-
-export function AIRequestPathDiagram({ step = ALL }: Stage) {
-  const W = 112, y = 24, H = 60;
-  const xs = [14, 138, 262, 386, 510, 634];
-  const names: [string, string][] = [["Input", "voice or text"], ["Context", "RAG or notes"], ["Model", "best-fit model"], ["Guardrails", "schema checks"], ["Review", "human sign-off"], ["Action", "submit, send"]];
-  const live = Number.isFinite(step);
-  return (
-    <Frame id="ai-path" label="Every AI feature follows one path: input, context, model, guardrails, human review, action" height={108}>
-      <Edges id="ai-path" step={step} animate={live} edges={xs.slice(0, -1).map((x, i) => ({ d: `M${x + W} ${y + 30}H${x + W + 10}`, at: i + 1 }))} />
-      {names.map(([name, line], i) => <Box key={name} x={xs[i]} y={y} w={W} h={H} name={name} lines={[line]} at={i} step={step} />)}
-    </Frame>
-  );
-}
-
-export function QuzoMonolithDiagram({ step = ALL }: Stage) {
-  const live = Number.isFinite(step);
-  return (
-    <Frame id="quzo" label="Quzo.ai: forms and exams scale apart, sharing one read cache" height={340}>
-      <Edges id="quzo" step={step} animate={live} edges={[
-        { d: "M350 64V84H168V108", at: 1 },
-        { d: "M92 222V258", at: 2 },
-        { d: "M244 222V258", at: 2 },
-        { d: "M410 64V84H596V108", at: 3 },
-        { d: "M312 170H326", at: 4 },
-        { d: "M456 170H434", at: 4 },
-        { d: "M596 222V258", at: 5 },
-      ]} />
-      <Box x={280} y={24} w={200} h={40} name="Educators and learners" at={0} step={step} />
-      <Box x={24} y={110} w={288} h={112} name="Forms and admin app" align="start" lines={["Authoring and question banks", "AI generation, credit based", "Access and sharing", "Reporting"]} at={1} step={step} />
-      <Box x={24} y={260} w={136} h={72} name="Model providers" lines={["OpenAI, Claude,", "and Gemini"]} at={2} step={step} />
-      <Box x={176} y={260} w={136} h={72} name="Forms data" lines={["PostgreSQL", "with pgvector"]} at={2} step={step} />
-      <Box x={456} y={110} w={280} h={112} name="Exam delivery app" align="start" lines={["Exam sessions", "Response capture", "Scales on its own at exam start"]} at={3} step={step} />
-      <Box x={328} y={142} w={104} h={56} name="Redis" lines={["shared reads"]} at={4} step={step} />
-      <Box x={496} y={260} w={200} h={72} name="Responses data" lines={["PostgreSQL write path", "separate from forms"]} at={5} step={step} />
-    </Frame>
   );
 }
 

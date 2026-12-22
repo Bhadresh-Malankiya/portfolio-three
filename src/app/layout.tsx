@@ -7,7 +7,6 @@ import "./portfolio-theme.css";
 import "./exhibition.css";
 import "./refinement.css";
 import SmoothScroll from "@/components/SmoothScroll";
-import FloatingContactCard from "@/components/FloatingContactCard";
 import QuickContact from "@/components/QuickContact";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -149,7 +148,6 @@ export default function RootLayout({
           <Footer />
         </SmoothScroll>
         <div className="original-artifacts">
-          <FloatingContactCard />
           <QuickContact />
         </div>
         <Analytics />

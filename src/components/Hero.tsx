@@ -108,6 +108,11 @@ export default function Hero() {
         <motion.p initial={{ y: reduced ? 0 : 12 }} animate={{ y: 0 }} transition={{ duration: .6 }} className="flight-byline"><strong>Bhadresh Malankiya</strong><span aria-hidden="true" /><small>Available now · Surat, India</small></motion.p>
         <h1><span>I build products</span><em>that ship<span className="flight-fullstop">.</span></em></h1>
         <p className="flight-intro">Senior Full Stack Engineer &amp; Tech Lead · 8+ years building SaaS, APIs and AI products</p>
+        <ul className="flight-proof" aria-label="Results"><li><strong>400K+</strong> users</li><li><strong>10M+</strong> online exams</li><li><strong>3x</strong> revenue</li><li><strong>5</strong> engineers led</li></ul>
+        <div className="flight-cta">
+          <Link href="#work" className="flight-work-link">See what I’ve built <ArrowDown size={17} /></Link>
+          <a className="flight-resume" href={downloads.resume.file} download={downloads.resume.filename}>Download résumé <ArrowUpRight size={14} /></a>
+        </div>
       </header>
       <div className="flight-stage" role="img" aria-label={`A paper plane becoming an aircraft: ${acts[act].label.toLowerCase()}`}>
         <motion.div className="flight-stage-grid" aria-hidden="true" style={{ opacity: reduced ? .2 : gridOpacity }} />
@@ -132,8 +137,6 @@ export default function Hero() {
             </AnimatePresence>
           </div>
         </div>
-        <Link href="#work" className="flight-work-link">See what I’ve built <ArrowDown size={17} /></Link>
-        <a className="flight-resume" href={downloads.resume.file} download={downloads.resume.filename}>Download résumé <ArrowUpRight size={14} /></a>
       </div>
       <div className="flight-chapters" role="group" aria-label="Explore the opening story">{acts.map((item,index) => <button key={item.label} type="button" onClick={() => selectAct(index)} aria-label={`${item.short}: ${item.label}`} aria-pressed={act === index}><span>0{index + 1}</span>{item.short}<i aria-hidden="true" /></button>)}<span className="flight-scroll-note">{pinned ? "SCROLL TO UNFOLD ↓" : "EXPLORE THE STORY ↗"}</span></div>
     </div>

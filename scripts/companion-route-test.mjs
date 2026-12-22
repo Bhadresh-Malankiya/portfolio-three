@@ -161,9 +161,8 @@ const raisedGround = compileCompanionRoute([
   { start: 120, end: 220, from: { x: 0, y: -40 }, to: right, mode: "fly", lift: 0 },
   { start: 240, end: 340, from: right, to: right, mode: "fly", lift: 40 },
 ]);
-assert.deepEqual(
-  [sampleCompanionRouteDistance(20, raisedGround).x, sampleCompanionRouteDistance(20, raisedGround).y],
-  [sampleCompanionRouteDistance(100, raisedGround).x, sampleCompanionRouteDistance(100, raisedGround).y],
+for (const axis of ["x", "y"]) assert.ok(
+  Math.abs(sampleCompanionRouteDistance(20, raisedGround)[axis] - sampleCompanionRouteDistance(100, raisedGround)[axis]) < 1e-9,
   "Fixture: a ground endpoint coincides with a later flight apex",
 );
 assertRebase(20, raisedGround.totalDistance, raisedGround, 20, "Matching an arbitrary airborne point must not turn a resting character into a flying one");

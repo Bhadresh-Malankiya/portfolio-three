@@ -26,6 +26,7 @@ import { DEVICE_TIMELINE, PROJECT_STOPS, PROJECT_BREAKS } from "@/lib/device-cho
 import DevicePreview from "@/components/DevicePreview";
 import { afterHeroSettled } from "@/lib/hero-settled";
 import ProductScenery from "@/components/ProductScenery";
+import SceneRing from "@/components/SceneRing";
 import WorkArchive from "@/components/WorkArchive";
 import { ScreenshotViewer } from "@/components/ProjectGallery";
 import { scrollToPosition } from "@/components/SmoothScroll";
@@ -197,11 +198,11 @@ function ProjectChapter({ mobile = false }: { mobile?: boolean }) {
   });
   const sceneProgress = useSpring(scrollYProgress, { stiffness: 100, damping: 28, mass: 0.7 });
   const opacity = useTransform(sceneProgress, [0.11, 0.18, 0.82, 0.87], [0, 1, 1, 0]);
-  const deviceOpacity = useTransform(sceneProgress, [0, 0.03, 0.08, 0.95, 1], [0, 0.15, 1, 1, 0]);
+  const deviceOpacity = useTransform(sceneProgress, [0, 0.03, 0.95, 1], [0.35, 1, 1, 0]);
   const entryHintOpacity = useTransform(sceneProgress, [0, 0.05, 0.11], [1, 1, 0]);
   const deviceX = useTransform(sceneProgress,
     [0, DEVICE_TIMELINE.arriveEnd, DEVICE_TIMELINE.exitStart, 1],
-    [mobile ? "65%" : "-65%", "0%", "0%", mobile ? "-75%" : "75%"],
+    [mobile ? "34%" : "-34%", "0%", "0%", mobile ? "-75%" : "75%"],
     { ease: (value) => value * value * (3 - 2 * value) });
   const mp = mobileProjects[active];
   const p: GalleryProject = mobile ? mp : projects[active];
@@ -414,10 +415,10 @@ export default function DeviceGallery() {
         <p className="eyebrow">Selected work</p>
         <h2>Results first.<br /><em>Then the projects.</em></h2>
         <dl className="work-results">
-          <div><dt>400K+</dt><dd>ExtendedForms users</dd></div>
-          <div><dt>10M+</dt><dd>online exams delivered</dd></div>
-          <div><dt>3x</dt><dd>revenue growth</dd></div>
-          <div><dt>5</dt><dd>engineers led</dd></div>
+          <div><dt>1.2s</dt><dd>page load, down from 3.2s</dd></div>
+          <div><dt>120ms</dt><dd>API response, down from 800ms</dd></div>
+          <div><dt>30s</dt><dd>to create questions, down from 30 min</dd></div>
+          <div><dt>75%</dt><dd>fewer bugs reaching customers</dd></div>
         </dl>
         <div className="work-links" aria-label="Open a project">
           <Link href="/projects/extendedforms-io">ExtendedForms <ArrowUpRight size={15} aria-hidden="true" /></Link>
@@ -429,6 +430,7 @@ export default function DeviceGallery() {
       </div>
       <ProjectChapter />
       <ProjectChapter mobile />
+      <SceneRing />
       <WorkArchive />
     </>
   );
