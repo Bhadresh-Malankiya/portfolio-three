@@ -293,27 +293,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "intuitive-surgical-dashboard",
-    name: "Intuitive Surgical Dashboard",
-    category: "Medical Tech",
-    kind: "Client project",
-    oneLiner: "Frontend dashboard for Da Vinci Xi and SP surgical systems.",
-    motif: "medical",
-    featured: false,
-    tech: ["React", "TypeScript", "Liferay", "SSO integration"],
-    metrics: [],
-    narrative: [
-      "Contributed React/TypeScript dashboard features and SSO integration within a Liferay-based enterprise environment.",
-    ],
-    role: "Frontend dashboard and integration engineering",
-    status: "Enterprise client contribution",
-    images: [
-      "/images/intuitive.png",
-      "/images/intuitive_dashboard.png",
-      "/images/intuitive_dashboard_1.png",
-    ],
-  },
-  {
     slug: "kexy-restaurants",
     name: "Kexy Restaurants",
     category: "SaaS",

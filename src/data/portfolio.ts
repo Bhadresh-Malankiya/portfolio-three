@@ -199,22 +199,6 @@ const editorial: Record<string, Partial<PortfolioProject>> = {
       "This was client delivery for ZWOPR, combining a practical administration interface with its backend data workflows.",
     ],
   },
-  "intuitive-surgical-dashboard": {
-    tech: ["React", "TypeScript", "Liferay", "SSO integration"],
-    oneLiner: "Enterprise dashboard engineering for surgical-system workflows.",
-    status: "Enterprise project experience",
-    problem:
-      "Enterprise users need clear interfaces for operational data and connected workflows.",
-    contribution:
-      "I contributed dashboard and integration work within an enterprise delivery environment.",
-    outcomes: ["Dashboard features and SSO integration delivered in an enterprise healthcare environment."],
-    narrative: [
-      "React and TypeScript dashboard features with SSO integration inside a Liferay-based enterprise platform, built for clarity in surgical-system workflows.",
-    ],
-    images: [],
-    visualNote:
-      "Client screens are kept private out of respect for healthcare confidentiality."
-  },
   rightful: {
     tech: ["React", "TypeScript", "WebSocket", "Stripe"],
     narrative: [
