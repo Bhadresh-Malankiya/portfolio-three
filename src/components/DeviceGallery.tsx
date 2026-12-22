@@ -422,7 +422,9 @@ export default function DeviceGallery() {
         <div className="work-links" aria-label="Open a project">
           <Link href="/projects/extendedforms-io">ExtendedForms <ArrowUpRight size={15} aria-hidden="true" /></Link>
           <Link href="/projects/quzo-ai">Quzo.ai <ArrowUpRight size={15} aria-hidden="true" /></Link>
+          <Link href="/projects/lazyxi">LazyXI <ArrowUpRight size={15} aria-hidden="true" /></Link>
           <Link href="/projects/vocalxi">VocalXI <ArrowUpRight size={15} aria-hidden="true" /></Link>
+          <Link href="/projects/compassrt">CompassRT <ArrowUpRight size={15} aria-hidden="true" /></Link>
         </div>
       </div>
       <ProjectChapter />

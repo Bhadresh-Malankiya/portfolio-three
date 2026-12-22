@@ -1,6 +1,15 @@
 // Auto-generated real pixel dimensions for every project screenshot —
 // lets the gallery size each frame to its own photo instead of a fixed box.
 export const imageDimensions: Record<string, { w: number; h: number }> = {
+  "/images/lazyxi-home.webp": { w: 1440, h: 730 },
+  "/images/lazyxi-plan.webp": { w: 1440, h: 820 },
+  "/images/lazyxi-scenes.webp": { w: 1440, h: 1020 },
+  "/images/storefront-diwali.webp": { w: 1440, h: 810 },
+  "/images/storefront-earbud.webp": { w: 1440, h: 810 },
+  "/images/storefront-gadgets.webp": { w: 1440, h: 810 },
+  "/images/storefront-jewellery.webp": { w: 1440, h: 810 },
+  "/images/storefront-sarees.webp": { w: 1440, h: 810 },
+  "/images/storefront-spices.webp": { w: 1440, h: 810 },
   "/images/vocalxi-dashboard_1.webp": { w: 1440, h: 900 },
   "/images/vocalxi-dashboard_2.webp": { w: 1440, h: 900 },
   "/images/jewelxi-admin_1.webp": { w: 1440, h: 900 },

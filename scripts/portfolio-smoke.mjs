@@ -394,7 +394,7 @@ try {
       await reducedCard.waitFor({ state: "hidden" });
     }
     assert.ok(
-      await p.getByRole("link", { name: "Explore all 15 projects" }).isVisible(),
+      await p.getByRole("link", { name: "Explore all 19 projects" }).isVisible(),
       "CTA works without motion/JavaScript",
     );
     await p.goto(base + "/projects/quzo-ai", { waitUntil: "networkidle" });

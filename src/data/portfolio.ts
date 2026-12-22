@@ -47,6 +47,68 @@ const editorial: Record<string, Partial<PortfolioProject>> = {
     ],
     narrative: [],
   },
+  lazyxi: {
+    problem: "A small shop needs short videos every week, but writing, recording and editing one takes hours.",
+    contribution: "I am building the whole product: the web app, the API, the job queue and the engine that writes, voices and renders each video.",
+    decisions: [
+      "Show the plan and every scene before rendering, so people can change words before the video is made.",
+      "Upload files straight from the browser to storage, so the API never carries them.",
+      "Put each video on a queue, retry failures up to three times, and resume from the last finished step.",
+      "Render a video in parts at the same time, then join the parts.",
+      "Keep voice lines that did not change, so an edit only redoes the new ones.",
+    ],
+    outcomes: [
+      "A working app on my own machine, from one line of text to a finished vertical or wide video.",
+      "Script, voice and captions in English, Hindi and Gujarati.",
+      "A 25 to 30 second video renders in about 12 to 15 seconds on my laptop, after the script is written.",
+    ],
+    narrative: ["The AWS setup is written as code and has not been deployed yet. Launch comes after that."],
+    imageCaptions: [
+      "Home page: one line in, a video out.",
+      "The plan, shown before anything is made.",
+      "Scene editor with a Gujarati script. Every line can be changed.",
+    ],
+  },
+  "ai-accounting-agent": {
+    problem: "An agent that works with a company's accounts can do real damage if it has too much freedom or follows a bad instruction.",
+    contribution: "I built the agent for a client. Most of the work went into controlling what it can reach and checking what it wants to do.",
+    decisions: [
+      "Give the agent a short list of tools and nothing more.",
+      "Use separate model calls to check for security problems before the agent acts.",
+      "Treat control as the main feature.",
+    ],
+    outcomes: ["An accounting agent that works inside clear limits."],
+    narrative: [],
+    visualNote: "The client's name and screens stay private because this work involves their accounts.",
+  },
+  "ai-code-reviewer": {
+    problem: "Reviewers lose time on the same small problems, and the harder questions get less attention.",
+    contribution: "I wrote the review rules, set what counts as a go or a no-go, and tuned a model to give a first review.",
+    decisions: [
+      "Write the rules down first, so every verdict can be traced to one.",
+      "Give a clear go or no-go, with the reason.",
+      "Never merge on its own. A person approves every change.",
+    ],
+    outcomes: ["A first review on each pull request, before a person opens it."],
+    narrative: [],
+    visualNote: "This one runs in the background, so there is no product screen to show.",
+  },
+  "3d-storefronts": {
+    problem: "Most small online shops look the same, and a visitor has no reason to remember one.",
+    contribution: "I set the design direction and built a shared 3D viewer, so each shop is a scene and a story on top of the same working store.",
+    decisions: [
+      "Make the first screen a live 3D scene, with the picture only as a loading cover.",
+      "Keep headlines, menus and prices as real text.",
+      "Tell each story in four steps: opening, product, proof and buy.",
+      "Give every page a searchable shop, a bag and ordering on WhatsApp.",
+    ],
+    outcomes: [
+      "More than 80 designs running in live 3D, across sarees, gadgets, medical stores, salons and more.",
+      "One viewer behind all of them, so a new design does not need new page code.",
+    ],
+    narrative: ["Brand names, products and prices in these designs are samples."],
+    imageCaptions: ["Spice shop.", "Gadget store with palace arches.", "Jewellery gallery.", "Saree store, a pallu opening like a peacock.", "Earbud, taken apart.", "Saree store for Diwali."],
+  },
   "project-lifecycle-agents": {
     problem: "Running product work and client projects at the same time means research, planning, task tracking and follow-ups that never stop.",
     contribution: "I built a multi-agent system on Mastra's TypeScript SDK to manage the project lifecycle, and used it to test how far specialised agents can carry real work.",
@@ -284,7 +346,9 @@ for (const project of portfolioProjects) {
 export const selectedWork = [
   "extendedforms-io",
   "quzo-ai",
+  "lazyxi",
   "vocalxi",
+  "compassrt",
 ].map((slug) => portfolioProjects.find((p) => p.slug === slug)!);
 
 export const expertise = [

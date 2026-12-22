@@ -12,6 +12,10 @@ export type ProjectWorld = {
 
 export const projectWorlds: Record<string, ProjectWorld> = {
   compassrt: { paper: "#e6edf0", ink: "#192d36", accent: "#2f6f86", soft: "#c7dce4", signal: "#8fd0e6", motif: "market", line: "Every tick in. One calm frame out.", sequence: ["Stream", "Buffer", "Render"], chapter: "Keeping a live market readable" },
+  lazyxi: { paper: "#f3e9ee", ink: "#351f2f", accent: "#96386a", soft: "#e8cddb", signal: "#f49bc4", motif: "publishing", line: "One line in. A video out.", sequence: ["Write", "Check", "Render"], chapter: "Making videos for people with no time" },
+  "ai-accounting-agent": { paper: "#e8eeea", ink: "#1e3029", accent: "#33705a", soft: "#cbdfd5", signal: "#9ad8bd", motif: "forms", line: "Useful because it has limits.", sequence: ["Ask", "Check", "Act"], chapter: "Deciding what an agent may touch" },
+  "ai-code-reviewer": { paper: "#e9ecf3", ink: "#232a3d", accent: "#47589a", soft: "#cdd5ea", signal: "#a9b9f3", motif: "assessment", line: "A second pair of eyes, first.", sequence: ["Read", "Judge", "Hand over"], chapter: "Letting a person have the last word" },
+  "3d-storefronts": { paper: "#f4ebdd", ink: "#382a1d", accent: "#9c5522", soft: "#ead3b6", signal: "#f0b36c", motif: "studio", line: "Shops you want to walk through.", sequence: ["Open", "Reveal", "Buy"], chapter: "Giving a small shop a stage" },
   "project-lifecycle-agents": { paper: "#ece9f2", ink: "#2a2438", accent: "#5b4a8c", soft: "#d6cfe8", signal: "#b9a8f0", motif: "workspace", line: "Agents with one job each.", sequence: ["Research", "Plan", "Act"], chapter: "Giving each agent one job" },
   vocalxi: { paper: "#f2e9d7", ink: "#272316", accent: "#8c4d0c", soft: "#e4d2a7", signal: "#f7bb54", motif: "voice", line: "A little less typing. A little more human.", sequence: ["Ask", "Speak", "Review"], chapter: "Giving a form a voice" },
   "quzo-ai": { paper: "#eeebf7", ink: "#28223c", accent: "#574392", soft: "#d7d0ed", signal: "#b5a5f5", motif: "assessment", line: "From a question to an assessment.", sequence: ["Create", "Deliver", "Understand"], chapter: "Beyond the generated question" },
