@@ -84,5 +84,5 @@ export const deliveryExpertise = [
   { code: "03 / AI", title: "AI integration", detail: "Connect models to product context.", tools: "OpenAI · Claude · Gemini · RAG · pgvector" },
   { code: "04 / ADOPT", title: "AI adoption", detail: "Make AI useful in day-to-day work.", tools: "Prompt design · Model selection · AI-assisted delivery" },
   { code: "05 / SHIP", title: "Systems & deployment", detail: "Design for traffic, reliability and growth.", tools: "AWS · Docker · NGINX · CI/CD · Caching" },
-  { code: "06 / LEAD", title: "Technical leadership", detail: "Technical direction, code reviews and developer mentoring.", tools: "Team of 5 · Code review · Mentoring · Release planning" },
+  { code: "06 / LEAD", title: "Technical leadership", detail: "Technical direction, code reviews and developer mentoring.", tools: "Code review · Mentoring · Release planning" },
 ];

@@ -493,7 +493,7 @@ export const projects: Project[] = [
     category: "AI agents",
     kind: "Personal build",
     experiment: true,
-    oneLiner: "A team of agents that finds openings abroad, checks the fit and keeps the follow-ups going.",
+    oneLiner: "A team of agents that finds openings, checks the fit and keeps the follow-ups going.",
     motif: "inbox",
     featured: false,
     tech: ["Scheduled AI agents", "Google Sheets", "Email", "Chrome"],

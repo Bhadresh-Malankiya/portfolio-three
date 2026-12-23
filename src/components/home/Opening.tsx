@@ -14,7 +14,7 @@ export default function Opening() {
       <div className="portrait"><Image src="/images/portrait.webp" width={1168} height={1682} alt="Bhadresh Malankiya in a navy suit and burgundy tie, looking to the right" priority sizes="(max-width: 899px) 120vw, 60vw" /></div>
       <div className="name-over" aria-hidden="true"><span className="name-b"><span>Malankiya</span></span></div>
       <div className="hero-copy">
-        <p className="hero-role">Senior full stack engineer, tech lead and AI agent builder</p>
+        <p className="hero-role">Senior software engineer and AI forward deployed engineer</p>
         <p>I find the problem, design the system, write the code and keep it running. Eight years of SaaS, 400K+ users on the biggest one.</p>
         <p className="hero-actions">
           <a className="button" href={downloads.resume.file} download={downloads.resume.filename}>Download résumé</a>

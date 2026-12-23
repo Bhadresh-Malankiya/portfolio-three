@@ -1,11 +1,11 @@
 const jobs = [
   {
-    years: "2022 to 2026", company: "ExpressTech Systems", title: "Senior Software Engineer and Technical Lead",
-    text: "Led five engineers on ExtendedForms and built Quzo.ai. Owned performance, two releases a month, a public API with webhooks, and the enterprise clients who called when something was wrong.",
+    years: "2022 to 2026", company: "ExpressTech Systems", title: "Senior Software Engineer / Technical Lead",
+    text: "Led engineering on ExtendedForms and built Quzo.ai. Owned performance, two releases a month, a public API with webhooks, and the enterprise clients who called when something was wrong.",
   },
   {
     years: "2018 to 2022", company: "HQ Infosystem", title: "Backend Developer",
-    text: "Started in the backend and grew into the full stack. More than 15 web applications in education, logistics, finance and e-commerce, and APIs serving over 50K requests a day. Finished my engineering degree while working full time.",
+    text: "Started in the backend and grew into full-stack client service work, from requirements to deployment. More than 15 web applications in education, logistics, finance and e-commerce, and APIs serving over 50K requests a day. Finished my engineering degree while working full time.",
   },
 ];
 
