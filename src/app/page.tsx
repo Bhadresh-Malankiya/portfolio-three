@@ -1,17 +1,8 @@
-import Opening from "@/components/home/Opening";
-import FullStack from "@/components/home/FullStack";
-import Wall from "@/components/home/Wall";
-import { Rush, Steady } from "@/components/home/Systems";
-import Reels from "@/components/home/Reels";
-import Ideas from "@/components/home/Ideas";
-import Teams from "@/components/home/Teams";
-import Speed from "@/components/home/Speed";
-import Agents from "@/components/home/Agents";
-import Clients from "@/components/home/Clients";
-import Shops from "@/components/home/Shops";
-import Career from "@/components/home/Career";
-import Closing from "@/components/Closing";
-import HomeMotion from "@/components/home/HomeMotion";
+import Hero from "@/components/model/Hero";
+import Agents from "@/components/model/Agents";
+import Career from "@/components/model/Career";
+import Motion from "@/components/model/Motion";
+import { Action, Attention, Card, Deploy, Evals, Memory, Reasoning, Vision } from "@/components/model/Sections";
 import JsonLd from "@/components/JsonLd";
 import { profile } from "@/data/profile";
 
@@ -20,22 +11,19 @@ export default function Home() {
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ProfilePage", url, mainEntity: { "@id": `${url}/#person` } }} />
-      <HomeMotion>
-        <Opening />
-        <FullStack />
-        <Wall />
+      <Motion>
+        <Hero />
+        <Card />
+        <Reasoning />
+        <Vision />
         <Agents />
-        <Rush />
-        <Steady />
-        <Speed />
-        <Reels />
-        <Ideas />
-        <Teams />
-        <Clients />
-        <Shops />
+        <Attention />
+        <Memory />
+        <Evals />
+        <Action />
         <Career />
-        <Closing />
-      </HomeMotion>
+        <Deploy />
+      </Motion>
     </>
   );
 }

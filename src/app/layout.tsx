@@ -21,7 +21,7 @@ const archivo = localFont({
 const siteUrl = `https://${profile.site}`;
 const title = "Bhadresh Malankiya | Senior Full Stack Engineer & Tech Lead";
 
-export const viewport: Viewport = { themeColor: "#741434" };
+export const viewport: Viewport = { themeColor: "#f6c9d3" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

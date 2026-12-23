@@ -28,7 +28,8 @@ const writing = [
 export default function Career() {
   return (
     <section id="experience" className="career" aria-labelledby="career-title">
-      <h2 id="career-title" data-rise>Eight years, two companies, more ownership each time</h2>
+      <h2 id="career-title">Training data</h2>
+      <p className="career-lead">Eight years, two companies, more ownership each time.</p>
       <ol className="jobs">
         {jobs.map(job => (
           <li key={job.company}>
