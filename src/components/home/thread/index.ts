@@ -72,7 +72,7 @@ export function startThread(root: HTMLElement, held: boolean, moving: boolean) {
   function lay() {
     const small = window.innerWidth < 900, h = window.innerHeight + extra * 2;
     W = root.clientWidth;
-    ratio = small ? Math.min(window.devicePixelRatio, 2) : Math.min(window.devicePixelRatio, 1.75, Math.max(1, Math.sqrt(4e6 / (W * h))));
+    ratio = small ? Math.min(window.devicePixelRatio, 2) : Math.min(window.devicePixelRatio, 1.75, Math.max(1, Math.sqrt(3.1e6 / (W * h))));
     map = plan(root, held, shifts());
     const data: number[] = [];
     const reach = window.innerHeight * 0.8;
