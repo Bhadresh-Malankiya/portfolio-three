@@ -1,4 +1,3 @@
-import Sea from "@/components/dive/Sea";
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import { downloads } from "@/data/downloads";
@@ -20,7 +19,6 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-    <Sea fixed={0.05} />
     <section className="contact" aria-labelledby="contact-heading">
       <div>
         <h1 id="contact-heading">Tell me about the role</h1>

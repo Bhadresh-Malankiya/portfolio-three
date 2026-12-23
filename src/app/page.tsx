@@ -1,29 +1,22 @@
-import Agents from "@/components/dive/Agents";
-import Career from "@/components/dive/Career";
-import Drift from "@/components/dive/Drift";
-import Sea from "@/components/dive/Sea";
-import { Air, More, Pressure, Question, Surface, Systems, Teams, Work } from "@/components/dive/Sections";
+import Career from "@/components/work/Career";
+import { Contact, Hello, More, Question, Speed, Systems, Teams, Work } from "@/components/work/Sections";
 import JsonLd from "@/components/JsonLd";
 import { profile } from "@/data/profile";
 
 export default function Home() {
   const url = `https://${profile.site}`;
   return (
-    <>
+    <div className="home">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ProfilePage", url, mainEntity: { "@id": `${url}/#person` } }} />
-      <Sea />
-      <Drift>
-        <Surface />
-        <Work />
-        <More />
-        <Teams />
-        <Agents />
-        <Systems />
-        <Pressure />
-        <Career />
-        <Question />
-        <Air />
-      </Drift>
-    </>
+      <Hello />
+      <Work />
+      <More />
+      <Speed />
+      <Systems />
+      <Teams />
+      <Career />
+      <Question />
+      <Contact />
+    </div>
   );
 }

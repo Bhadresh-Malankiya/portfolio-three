@@ -1,4 +1,3 @@
-import Sea from "@/components/dive/Sea";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { fieldGuides } from "@/data/fieldGuides";
@@ -20,7 +19,6 @@ export const metadata: Metadata = {
 export default function FieldGuideIndexPage() {
   return (
     <>
-    <Sea fixed={0.16} />
     <div className="page">
       <h1>Interview guides</h1>
       <p className="lede">Two practical guides for people earlier in their career, written from years of mentoring developers.</p>

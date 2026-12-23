@@ -1,4 +1,4 @@
-import Sea from "@/components/dive/Sea";
+import Guard from "@/components/work/Guard";
 import Link from "next/link";
 import ProjectShots from "@/components/ProjectShots";
 import type { PortfolioProject } from "@/data/portfolio";
@@ -45,13 +45,20 @@ const paths: Record<string, { title: string; steps: [string, string][] }> = {
   },
 };
 
+/** The same colours these projects wear on the home page. */
+const colours: Record<string, [string, string]> = {
+  "extendedforms-io": ["#3324b0", "#fff"], "quzo-ai": ["#cfe2ff", "#10204a"], compassrt: ["#07140f", "#e6f5ec"], "ai-accounting-agent": ["#f4c531", "#251a02"], vocalxi: ["#1b1814", "#f3ead9"], lazyxi: ["#ff5b45", "#1d0703"],
+  bachalo: ["#ff8a2b", "#1f0d00"], jewelxi: ["#2a1a10", "#f0dcb4"], "3d-storefronts": ["#ff3d8b", "#1b0b3d"], zwopr: ["#c9ef4e", "#16230a"], "bps-trading": ["#d9e6ff", "#10204a"],
+};
+
 export default function ProjectCaseStudy({ project, next }: { project: PortfolioProject; next: PortfolioProject }) {
   const context = project.narrative.filter(text => text !== project.oneLiner && text !== project.problem && text !== project.contribution && text !== `My contribution: ${project.role}.`);
   const path = paths[project.slug];
+  const [bg, fg] = colours[project.slug] ?? ["#eceef3", "#14151c"];
   return (
     <article>
-      <Sea fixed={0.08} />
-      <div className="page">
+      <style>{`body { --case-fg: ${fg}; }`}</style>
+      <div className="page case-page" style={{ "--bg": bg, "--fg": fg } as React.CSSProperties}>
         <header className="page-head">
           <h1>{project.name}</h1>
           <p className="lede">{project.oneLiner}</p>
@@ -61,6 +68,7 @@ export default function ProjectCaseStudy({ project, next }: { project: Portfolio
             <div><dt>{project.techLabel ?? "Built with"}</dt><dd>{project.tech.join(", ")}</dd></div>
             {project.url && <div><dt>Live</dt><dd><a href={project.url} target="_blank" rel="noopener noreferrer">{project.url.replace(/^https?:\/\/|\/$/g, "")}</a></dd></div>}
           </dl>
+          {project.slug === "ai-accounting-agent" && <div className="case-demo"><Guard /></div>}
         </header>
         {project.images?.length ? <ProjectShots images={project.images} captions={project.imageCaptions} name={project.name} frame={project.frame} /> : project.visualNote && <p className="lede">{project.visualNote}</p>}
       </div>

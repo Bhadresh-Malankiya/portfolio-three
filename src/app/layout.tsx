@@ -20,7 +20,7 @@ const host = localFont({
 const siteUrl = `https://${profile.site}`;
 const title = "Bhadresh Malankiya | Senior Software Engineer, AI Forward Deployed Engineer";
 
-export const viewport: Viewport = { themeColor: "#0a2233" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
