@@ -251,8 +251,11 @@ p { text-wrap: pretty; }
 .answer-note { max-width: 40em; font-size: 17px; } .answer-note .textlink { padding: 0; }
 .match { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 20px; font-weight: 600; } .match small { font-size: 16px; font-weight: 400; }
 
-.bye { padding: var(--gap) var(--edge) clamp(70px, 7vw, 120px); } .bye h2 { font-size: clamp(54px, 10.4vw, 196px); font-weight: 620; line-height: .88; letter-spacing: -.06em; }
-.bye-mail { display: inline-block; margin-top: 38px; font-size: clamp(22px, 2.7vw, 48px); font-weight: 600; letter-spacing: -.03em; } .bye .row { margin-top: 24px; font-weight: 550; } .bye > p { margin-top: 20px; }
+.bye { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.bye-photo { position: relative; min-height: clamp(520px, 47vw, 860px); overflow: hidden; background: #cfe2ff; } .bye-photo img { position: absolute; left: 50%; bottom: -5%; width: auto; height: 98%; max-width: none; transform: translateX(-50%); }
+.bye-words { align-self: center; padding: clamp(60px, 6vw, 110px) var(--edge) clamp(60px, 6vw, 110px) clamp(30px, 5vw, 90px); }
+.bye h2 { font-size: clamp(54px, 7.4vw, 142px); font-weight: 620; line-height: .88; letter-spacing: -.06em; }
+.bye-mail { display: inline-block; margin-top: 38px; font-size: clamp(22px, 2.7vw, 48px); font-weight: 600; letter-spacing: -.03em; } .bye .row { margin-top: 24px; font-weight: 550; } .bye-words > p { margin-top: 20px; }
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 40px; padding: 22px var(--edge); border-top: 1px solid var(--line); color: var(--quiet); font-size: 17px; } .footer ul { display: flex; flex-wrap: wrap; gap: 4px 26px; } .footer a { display: inline-block; padding: 8px 0; }
 
 @media (max-width: 999px) {
@@ -273,6 +276,7 @@ p { text-wrap: pretty; }
   .teams li { padding: 14px 0; } .teams b { font-size: 13vw; }
   .race dl > div { grid-template-columns: minmax(0, 1fr); } .race dt { grid-row: auto; } .race dd i { width: calc(var(--w) * 58%); }
   .plan-wide { display: none; } .plan-tall { display: block; max-width: 440px; margin: 0 auto; }
+  .bye { grid-template-columns: minmax(0, 1fr); } .bye-photo { order: 2; min-height: 0; height: 104vw; max-height: 720px; } .bye-words { padding: var(--gap) var(--edge) 60px; }
   .bye h2 { font-size: 15.4vw; }
 }
 

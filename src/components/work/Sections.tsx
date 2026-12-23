@@ -176,6 +176,8 @@ export function Question() {
 export function Contact() {
   return (
     <section id="contact" className="bye" aria-labelledby="bye-title">
+      <div className="bye-photo"><Image src="/images/bhadresh.webp" width={900} height={1296} alt="Bhadresh Malankiya" sizes="(max-width: 999px) 78vw, 34vw" /></div>
+      <div className="bye-words">
       <h2 id="bye-title">Give me your hard part</h2>
       <a className="bye-mail" href={`mailto:${profile.email}`}>{profile.email}</a>
       <ul className="row">
@@ -185,6 +187,7 @@ export function Contact() {
         <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
       </ul>
       <p>Available immediately. Based in Surat, India.</p>
+      </div>
     </section>
   );
 }
