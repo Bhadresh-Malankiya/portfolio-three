@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Bundled demo output. The readable source is docs/live-building.source.js.
+    "public/lab/**",
   ]),
 ]);
 
