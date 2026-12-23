@@ -9,7 +9,7 @@ export const downloads = {
     subtitle: "Senior Full Stack Engineer · Technical Lead",
     file: "/downloads/bhadresh-malankiya-resume.pdf",
     filename: "Bhadresh-Malankiya-Resume.pdf",
-    sizeLabel: "5 KiB",
+    sizeLabel: "20 KiB",
     pages: 1,
     stats: ["1 page", "8+ years, focused"],
     cta: "Download the résumé",
