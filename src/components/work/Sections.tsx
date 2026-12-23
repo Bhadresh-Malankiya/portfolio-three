@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { portfolioProjects } from "@/data/portfolio";
 import { profile } from "@/data/profile";
+import { projectColours } from "@/data/colours";
 import { downloads } from "@/data/downloads";
 import { phoneHref, whatsappHref } from "@/lib/contact-links";
 import Ask from "./Ask";
@@ -79,21 +80,38 @@ export function Work() {
   );
 }
 
-const more = [
-  ["/images/bachalo-home.webp", 1800, 960, "Bachalo", "Surplus restaurant food, sold cheap or given to NGOs", "/projects/bachalo"],
-  ["/images/bachalo-food-phone.webp", 780, 1688, "Bachalo app", "The same day’s food, near you", "/projects/bachalo"],
-  ["/images/shop-gadgets-street-goes-silent.webp", 1440, 856, "Earbud store", "Put them in and the street goes quiet", "/projects/3d-storefronts"],
-  ["/images/zwopr_2-c.webp", 1630, 720, "ZWOPR", "Publishing workspace for a German team", "/projects/zwopr"],
-  ["/images/shop-ayurveda-kesh-pour.webp", 1440, 856, "Hair oil store", "One thread of oil down the whole page", "/projects/3d-storefronts"],
-  ["/images/bps_1.png", 330, 746, "BPS Trading", "Live crypto trading, web and phone", "/projects/bps-trading"],
-  ["/images/jewelxi-home-c.webp", 1262, 717, "JewelXI", "A jewellery store with a pendant you can turn", "/projects/jewelxi"],
-] as const;
+const more: { slug: string; name: string; text: string; shots: [string, number, number][] }[] = [
+  { slug: "bachalo", name: "Bachalo", text: "Restaurants sell the day’s surplus for less, and the rest goes to NGOs for free. My own idea, working with sample data.", shots: [["/images/bachalo-home.webp", 1800, 960], ["/images/bachalo-food-phone.webp", 780, 1688]] },
+  { slug: "zwopr", name: "ZWOPR", text: "One place for a German team to write, translate and publish.", shots: [["/images/zwopr_2-c.webp", 1630, 720]] },
+  { slug: "jewelxi", name: "JewelXI", text: "A jewellery store with a pendant you can turn.", shots: [["/images/jewelxi-home-c.webp", 1262, 717]] },
+  { slug: "3d-storefronts", name: "Ten shops, ten ideas", text: "Earbuds that silence the street. One thread of hair oil down the page. A sweet shop at four in the morning.", shots: [["/images/shop-gadgets-street-goes-silent.webp", 1440, 856], ["/images/shop-ayurveda-kesh-pour-phone.webp", 390, 800], ["/images/shop-mithai-halwai-at-4-am-phone.webp", 390, 800]] },
+  { slug: "bps-trading", name: "BPS Trading", text: "Live crypto prices and orders, on the web and in your hand.", shots: [["/images/bps_1.png", 330, 746], ["/images/bps_2.png", 344, 738], ["/images/bps_3.png", 342, 746]] },
+];
+const shown = new Set(["extendedforms-io", "quzo-ai", "compassrt", "ai-accounting-agent", "vocalxi", "lazyxi", ...more.map(item => item.slug)]);
 
 export function More() {
+  const rest = portfolioProjects.filter(project => !shown.has(project.slug));
   return (
     <section className="more" aria-labelledby="more-title">
-      <header className="more-head"><h2 id="more-title">And the rest of the shelf</h2><p><Link href="/projects">All {portfolioProjects.length} projects</Link></p></header>
-      <ul tabIndex={0} aria-label="More projects">{more.map(([src, w, h, name, text, href]) => <li key={src} style={{ aspectRatio: undefined, "--r": w / h } as React.CSSProperties}><Link href={href}><Image src={src} width={w} height={h} alt="" sizes={h > w ? "220px" : "(max-width: 999px) 84vw, 50vw"} /><b>{name}</b> <span>{text}</span></Link></li>)}</ul>
+      <h2 id="more-title">More things I have built</h2>
+      <ul>
+        {more.map(({ slug, name, text, shots }) => {
+          const [bg, fg] = projectColours[slug];
+          return (
+            <li key={slug} style={{ "--bg": bg, "--fg": fg } as React.CSSProperties}>
+              <Link href={`/projects/${slug}`}>
+                <b>{name}</b><p>{text}</p>
+                <span className="more-shots" data-only={shots.every(([, w, h]) => h > w) ? "phones" : undefined}>{shots.map(([src, w, h]) => <Image key={src} src={src} width={w} height={h} alt="" data-tall={h > w || undefined} sizes={h > w ? "(max-width: 999px) 34vw, 14vw" : "(max-width: 999px) 92vw, 52vw"} />)}</span>
+              </Link>
+            </li>
+          );
+        })}
+        <li className="more-rest">
+          <p>And {rest.length} more, from an airport bag drop to video calls with lawyers.</p>
+          <div>{rest.map(project => <Link key={project.slug} href={`/projects/${project.slug}`}>{project.name}</Link>)}</div>
+          <Link className="more-all" href="/projects">See all {portfolioProjects.length} projects</Link>
+        </li>
+      </ul>
     </section>
   );
 }
