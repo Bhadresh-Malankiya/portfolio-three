@@ -352,7 +352,7 @@ p { text-wrap: pretty; }
 .duties { grid-column: 2; position: relative; height: clamp(720px, 62vw, 1080px); margin-top: clamp(110px, 10vw, 160px); padding-top: clamp(110px, 9vw, 150px); display: grid; grid-template-columns: 1.34fr 1fr .9fr 1.12fr 1fr; gap: 0 16px; align-items: start; }
 .duties li { padding-left: 14px; }
 .duties li:nth-child(even) { margin-top: 90px; }
-.duties p { margin-top: 5px; font-size: 16px; line-height: 1.35; color: #333d50; }
+.duties p { padding-right: 16px; margin-top: 5px; font-size: 16px; line-height: 1.35; color: #333d50; }
 @media (max-width: 899px) {
   .lead { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; min-height: 0; }
   .lead-copy, .duties { grid-column: 1; } .lead-copy { padding-left: 6px; }
