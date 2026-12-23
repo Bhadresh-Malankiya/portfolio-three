@@ -18,7 +18,7 @@ export default function Sea({ fixed }: { fixed?: number }) {
     const el = canvas.current;
     if (!el) return;
     const gl = el.getContext("webgl", { antialias: false, powerPreference: "high-performance" });
-    if (!gl) return;
+    if (!gl) { document.documentElement.dataset.flat = "true"; return; }
     const make = (type: number, source: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, source); gl.compileShader(s); return s; };
     const program = gl.createProgram()!;
     gl.attachShader(program, make(gl.VERTEX_SHADER, vertex));

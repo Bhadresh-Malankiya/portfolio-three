@@ -35,6 +35,12 @@ p { text-wrap: pretty; }
 .row > a:not(.button), .row li > a:not(.button) { display: inline-block; padding: 10px 0; }
 .sea { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; pointer-events: none; }
 .sea[data-on] { opacity: 1; }
+/* No 3D graphics on this machine: two still pictures of the same water */
+html[data-flat] body::before, html[data-flat]:has(.home) body::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 170vh; background: url(/images/sea-under.webp) 50% 0 / cover; mask: linear-gradient(#000 55%, #0000); -webkit-mask: linear-gradient(#000 55%, #0000); }
+html[data-flat]:has(.home) body::before { top: 100vh; }
+html[data-flat]:has(.home) body::after { height: 100vh; background-image: url(/images/sea-dusk.webp); mask: none; -webkit-mask: none; }
+html[data-flat] body { position: relative; }
+html[data-flat] .gauge { display: none; }
 .home { position: relative; overflow: clip; }
 .home section { position: relative; }
 
@@ -72,6 +78,7 @@ p { text-wrap: pretty; }
 .surface h1 { font-size: min(13.2vw, 30svh); font-weight: 620; line-height: .86; letter-spacing: -.06em; }
 .surface h1 span { display: block; margin: 0 0 .9em .05em; font-size: clamp(20px, 1.8vw, 30px); font-weight: 500; line-height: 1.2; letter-spacing: -.01em; }
 .surface-copy { padding-bottom: .6em; font-size: clamp(19px, 1.45vw, 24px); line-height: 1.42; text-shadow: 0 1px 22px #04182866; }
+.button { text-shadow: none; }
 .surface-role { margin-top: 14px; font-weight: 650; }
 .surface .row { margin-top: 24px; }
 .surface h1 { animation: rise 1s .1s both cubic-bezier(.2, .8, .2, 1); } .surface-copy { animation: rise 1s .3s both cubic-bezier(.2, .8, .2, 1); }
