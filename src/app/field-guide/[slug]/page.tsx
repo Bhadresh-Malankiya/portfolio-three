@@ -1,3 +1,4 @@
+import Sea from "@/components/dive/Sea";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -49,6 +50,7 @@ export default async function FieldGuidePage({ params }: { params: Promise<{ slu
           articleSection: guide.sections.map((s) => s.heading),
         }}
       />
+      <Sea fixed={0.16} />
       <article className="page">
         <div className="page-head guide">
           <h1>{guide.title}</h1>

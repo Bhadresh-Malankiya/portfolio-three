@@ -1,3 +1,4 @@
+import Sea from "@/components/dive/Sea";
 import Link from "next/link";
 import ProjectShots from "@/components/ProjectShots";
 import type { PortfolioProject } from "@/data/portfolio";
@@ -49,6 +50,7 @@ export default function ProjectCaseStudy({ project, next }: { project: Portfolio
   const path = paths[project.slug];
   return (
     <article>
+      <Sea fixed={0.08} />
       <div className="page">
         <header className="page-head">
           <h1>{project.name}</h1>

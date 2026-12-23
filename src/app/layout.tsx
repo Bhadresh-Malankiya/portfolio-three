@@ -9,19 +9,18 @@ import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { profile } from "@/data/profile";
 
-// Archivo, variable width and weight. The width axis is part of the design.
-const archivo = localFont({
-  src: "./fonts/archivo.woff2",
-  variable: "--font-archivo",
-  weight: "100 900",
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+// Host Grotesk, variable weight.
+const host = localFont({
+  src: "./fonts/host-grotesk.woff2",
+  variable: "--font-host",
+  weight: "300 800",
   display: "swap",
 });
 
 const siteUrl = `https://${profile.site}`;
 const title = "Bhadresh Malankiya | Senior Software Engineer, AI Forward Deployed Engineer";
 
-export const viewport: Viewport = { themeColor: "#f6c9d3" };
+export const viewport: Viewport = { themeColor: "#0a2233" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -49,7 +48,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={archivo.variable}>
+    <html lang="en" className={host.variable}>
       <body>
         <JsonLd
           data={{

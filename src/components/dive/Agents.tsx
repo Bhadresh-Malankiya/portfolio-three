@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Layer from "./Layer";
 import { useEffect, useRef, useState } from "react";
 
 const script = [
@@ -54,8 +53,12 @@ export default function Agents() {
   useEffect(() => { if (verdict) verdictRef.current?.focus(); }, [verdict]);
 
   return (
-    <Layer id="voice" title="My agents ask before they act" lead="I build agents the way I would onboard a new hire: one job each, a short list of tools, and a person who signs off before anything changes.">
-      <div className="agents" id="agents">
+    <section id="agents" className="agents-zone" data-depth="0.42" aria-labelledby="agents-title">
+      <header className="zone-head">
+        <h2 id="agents-title">My agents ask before they act</h2>
+        <p>I build agents the way I would onboard a new hire: one job each, a short list of tools, and a person who signs off before anything changes.</p>
+      </header>
+      <div className="agents">
         <div className="replay" ref={root}>
           <p className="replay-note">A short replay with a made-up task. You are the human in the loop.</p>
           <ol>{script.map((line, i) => <li key={line.who} data-on={i < shown}><b>{line.who}</b><span>{line.says}</span></li>)}</ol>
@@ -77,6 +80,6 @@ export default function Agents() {
         </div>
       </div>
       <ul className="crew">{crew.map(agent => <li key={agent.name}><h3><Link href={agent.href}>{agent.name}</Link></h3><p>{agent.does}</p><p className="crew-gate">{agent.gate}</p></li>)}</ul>
-    </Layer>
+    </section>
   );
 }

@@ -1,8 +1,8 @@
-import Hero from "@/components/model/Hero";
-import Agents from "@/components/model/Agents";
-import Career from "@/components/model/Career";
-import Motion from "@/components/model/Motion";
-import { Action, Attention, Card, Deploy, Evals, Memory, Reasoning, Vision } from "@/components/model/Sections";
+import Agents from "@/components/dive/Agents";
+import Career from "@/components/dive/Career";
+import Drift from "@/components/dive/Drift";
+import Sea from "@/components/dive/Sea";
+import { Air, More, Pressure, Question, Surface, Systems, Teams, Work } from "@/components/dive/Sections";
 import JsonLd from "@/components/JsonLd";
 import { profile } from "@/data/profile";
 
@@ -11,19 +11,19 @@ export default function Home() {
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ProfilePage", url, mainEntity: { "@id": `${url}/#person` } }} />
-      <Motion>
-        <Hero />
-        <Card />
-        <Reasoning />
-        <Vision />
+      <Sea />
+      <Drift>
+        <Surface />
+        <Work />
+        <More />
+        <Teams />
         <Agents />
-        <Attention />
-        <Memory />
-        <Evals />
-        <Action />
+        <Systems />
+        <Pressure />
         <Career />
-        <Deploy />
-      </Motion>
+        <Question />
+        <Air />
+      </Drift>
     </>
   );
 }

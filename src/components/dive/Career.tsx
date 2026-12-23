@@ -27,10 +27,10 @@ const writing = [
 
 export default function Career() {
   return (
-    <section id="experience" className="career" aria-labelledby="career-title">
-      <h2 id="career-title">Training data</h2>
-      <p className="career-lead">Eight years, two companies, more ownership each time.</p>
-      <ol className="jobs">
+    <section id="experience" className="career" data-depth="0.93" data-diver="0.66,0.3,1.3" data-diver-phone="0.3,0.74,1.1" aria-labelledby="career-title">
+      <h2 id="career-title">On the sea floor, everything rests on this</h2>
+      <p className="career-lead">Eight years, two companies, and more ownership each time.</p>
+      <ol className="jobs" data-depth="0.95">
         {jobs.map(job => (
           <li key={job.company}>
             <p className="job-years">{job.years}</p>
