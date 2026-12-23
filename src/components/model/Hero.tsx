@@ -42,7 +42,7 @@ export default function Hero() {
         })}
       </div>
       <div className="hero-ask">
-        <p className="hero-role">Senior full stack engineer, tech lead and AI agent builder. Eight years in training, all of it in production.</p>
+        <p className="hero-role">Senior software engineer and AI forward deployed engineer. Eight years in training, all of it in production.</p>
         <form className="ask" onSubmit={submit}>
           <label htmlFor="ask">Describe a problem, or paste a job post</label>
           <div>

@@ -6,11 +6,11 @@ import { mailHref, phoneHref, whatsappHref } from "@/lib/contact-links";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Hiring a Senior Full Stack Engineer or Tech Lead? Send Bhadresh Malankiya a message.",
+  description: "Hiring a Senior Software Engineer or AI Forward Deployed Engineer? Send Bhadresh Malankiya a message.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact Bhadresh Malankiya",
-    description: "Hiring for a senior full stack or tech lead role? Start a conversation with Bhadresh.",
+    description: "Hiring for a senior software or AI forward deployed engineer role? Start a conversation with Bhadresh.",
     url: "/contact",
     type: "website",
   },

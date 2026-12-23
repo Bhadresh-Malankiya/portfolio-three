@@ -4,7 +4,7 @@ import { profile } from "@/data/profile";
 
 export const identity = {
   name: "Bhadresh Malankiya",
-  role: "Senior Full Stack Engineer · Technical Lead",
+  role: "Senior Software Engineer · AI Forward Deployed Engineer",
   summary:
     "I build and lead SaaS products end to end: frontend, backend, AI features and deployment. Four years leading engineering on ExtendedForms.io (400K+ users) and building Quzo.ai from first commit to launch.",
   email: profile.email,
@@ -136,7 +136,7 @@ const editorial: Record<string, Partial<PortfolioProject>> = {
     visualNote: "This one runs in the background, so there is no product screen to show.",
   },
   "outreach-agents": {
-    problem: "Finding the right openings in other countries means hours of reading, sorting and following up.",
+    problem: "Finding the right openings means hours of reading, sorting and following up.",
     contribution: "I split the work between agents with one task each. One researches companies and career pages, one compares each role with my skills, one writes and follows up by email, and one works in the browser.",
     decisions: ["Give each agent one narrow task and a schedule.", "Keep every lead, with its proof, in one Google Sheet.", "Set aside anything that needs a personal touch."],
     outcomes: ["A running tracker of leads, emails sent and roles that need me."],
@@ -215,7 +215,7 @@ const editorial: Record<string, Partial<PortfolioProject>> = {
     outcomes: [
       "Production assessment workflows used by 400K+ people across the Google Workspace ecosystem.",
       "Page load cut from 3.2s to 1.2s; Redis caching took responses from 800ms to 120ms.",
-      "Led a team of five through two releases a month, a public API (v1 and v2) and enterprise escalations.",
+      "Led engineering through two releases a month, a public API (v1 and v2) and enterprise escalations.",
     ],
     narrative: [
       "I owned the engineering of ExtendedForms at ExpressTech Systems: architecture, performance, releases and production support.",
