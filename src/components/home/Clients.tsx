@@ -15,10 +15,9 @@ export default function Clients() {
         A <Link href="/projects/zwopr">publishing workspace <Shot src="/images/zwopr_5.png" w={1675} h={760} /></Link> for a German team.
         {" "}<Link href="/projects/kexy-restaurants">Payouts <Shot src="/images/kexy.png" w={3406} h={1764} /></Link> that split between restaurant vendors.
         A <Link href="/projects/hey-buddy">pet tracker <Shot src="/images/heybuddy_2.png" w={812} h={1786} /></Link> with NFC tags.
-        A <Link href="/projects/ebaggagedrop">bag drop kiosk</Link> for airports.
-        And <Link href="/projects/3d-storefronts">shops in live 3D <Shot src="/images/storefront-sarees.webp" w={1440} h={810} /></Link>.
+        And a <Link href="/projects/ebaggagedrop">bag drop kiosk</Link> for airports.
       </p>
-      <p className="clients-note">Different industries, same first step: sit with the people who have the problem, then design for them. The 3D shops use sample brands. <a href="/lab/live-building.html">Open a live 3D building I made</a>.</p>
+      <p className="clients-note">Different industries, same first step: sit with the people who have the problem, then design for them. And when a drawing has to turn in your hand, I build that too: <a href="/lab/live-building.html">open a live 3D building</a>.</p>
     </section>
   );
 }

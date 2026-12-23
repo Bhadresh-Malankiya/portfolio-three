@@ -9,6 +9,17 @@ const script = [
   { who: "Building agent", says: "Ready. I need permission to edit two files." },
 ];
 
+const crew = [
+  { name: "Project agents", href: "/projects/project-lifecycle-agents", does: "Research, plan and carry out client and product work with shared memory. Built on Mastra, run from Discord.", gate: "A person approves file changes, deletions and shell commands." },
+  { name: "Reel crew", href: "/projects/lazyxi", does: "A script writer, an art director, a voice artist and an editor turn one line into a finished reel in LazyXI.", gate: "You can change every line before it is made." },
+  { name: "Code reviewer", href: "/projects/ai-code-reviewer", does: "Reads each pull request against my written rules and gives a go or a no-go, with the reason.", gate: "A person merges." },
+  { name: "Accounting agent", href: "/projects/ai-accounting-agent", does: "Works inside a client's accounts with a short list of tools.", gate: "Separate security checks run before it acts." },
+  { name: "Voice agent", href: "/projects/vocalxi", does: "Asks a form's questions aloud in English or Hindi and writes down the answers.", gate: "The person answering checks them first." },
+  { name: "Support agent", href: "/projects/helpdesk-ai", does: "Watches a shared mailbox and answers customers when it is confident.", gate: "Everything else waits for the team." },
+  { name: "Dev desk agent", href: "/projects/dev-desk-agent", does: "Links ClickUp tasks, GitHub and Discord, so work and updates stay in step.", gate: "" },
+  { name: "Outreach agents", href: "/projects/outreach-agents", does: "Find openings, check the fit, log them in a sheet, then write and follow up.", gate: "Roles that need a human touch are set aside." },
+];
+
 type Verdict = "approved" | "returned" | null;
 
 /** A short replay of an approval gate. The visitor is the person in the loop. */
@@ -40,12 +51,6 @@ export default function Agents() {
       <div className="agents-body">
         <div className="agents-copy">
           <p>I build agents the way I would onboard a new hire: one job each, a short list of tools, and a person who signs off before anything changes.</p>
-          <ul>
-            <li><Link href="/projects/project-lifecycle-agents">Project agents</Link> research, plan and run work with shared memory on Mastra.</li>
-            <li><Link href="/projects/ai-code-reviewer">A code reviewer</Link> gives every pull request a go or a no-go. A person still merges.</li>
-            <li><Link href="/projects/ai-accounting-agent">An accounting agent</Link> can only touch what it is allowed to.</li>
-            <li><Link href="/projects/vocalxi">A voice agent</Link> asks form questions aloud and reads the answers back.</li>
-          </ul>
         </div>
         <div className="replay" ref={root}>
           <p className="replay-note">A short replay with a made-up task. You are the person signing off.</p>
@@ -63,6 +68,16 @@ export default function Agents() {
           </div>
         </div>
       </div>
+      <h3 className="crew-title">Agents I have built, and where a person steps in</h3>
+      <ul className="crew">
+        {crew.map(agent => (
+          <li key={agent.name}>
+            <p className="crew-name">{agent.href ? <Link href={agent.href}>{agent.name}</Link> : agent.name}</p>
+            <p>{agent.does}</p>
+            <p className="crew-gate">{agent.gate}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

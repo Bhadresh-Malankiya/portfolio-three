@@ -3,6 +3,7 @@ import Wall from "@/components/home/Wall";
 import Speed from "@/components/home/Speed";
 import Agents from "@/components/home/Agents";
 import Clients from "@/components/home/Clients";
+import Shops from "@/components/home/Shops";
 import Career from "@/components/home/Career";
 import Closing from "@/components/Closing";
 import HomeMotion from "@/components/home/HomeMotion";
@@ -20,6 +21,7 @@ export default function Home() {
         <Speed />
         <Agents />
         <Clients />
+        <Shops />
         <Career />
         <Closing />
       </HomeMotion>

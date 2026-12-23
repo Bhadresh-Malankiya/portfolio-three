@@ -6,27 +6,27 @@ const pieces = [
   {
     slug: "extendedforms-io", name: "ExtendedForms",
     text: "Timers, proctoring and reports for Google Forms. I led the engineering while it grew past 400K users and 10M online exams, and revenue tripled.",
-    shots: [{ src: "/images/extendedforms-live.jpg", w: 1275, h: 717, alt: "ExtendedForms home page" }],
+    shots: [{ src: "/images/extendedforms-live-c.webp", w: 1262, h: 676, alt: "ExtendedForms home page" }],
   },
   {
     slug: "quzo-ai", name: "Quzo.ai",
     text: "An AI exam platform I built from the first commit to launch. Writing the questions went from 30 minutes to 30 seconds.",
-    shots: [{ src: "/images/quzo_landing_page.png", w: 1650, h: 858, alt: "Quzo.ai home page" }, { src: "/images/quzo_exam_screen.png", w: 1693, h: 911, alt: "A learner answering a Quzo exam question" }],
+    shots: [{ src: "/images/quzo_landing_page-c.webp", w: 1650, h: 752, alt: "Quzo.ai home page" }, { src: "/images/quzo_exam_screen-c.webp", w: 1290, h: 768, alt: "A learner answering a Quzo exam question" }],
   },
   {
     slug: "vocalxi", name: "VocalXI",
     text: "Forms you answer by talking, in English or Hindi. You check every answer before it is sent. Early access.",
-    shots: [{ src: "/images/vocalxi-home.jpg", w: 1265, h: 712, alt: "VocalXI home page" }, { src: "/images/captured/vocalxi-mobile.webp", w: 390, h: 844, alt: "VocalXI on a phone" }],
+    shots: [{ src: "/images/vocalxi-home-c.webp", w: 1250, h: 664, alt: "VocalXI home page" }, { src: "/images/captured/vocalxi-mobile.webp", w: 390, h: 844, alt: "VocalXI on a phone" }],
   },
   {
     slug: "compassrt", name: "CompassRT",
     text: "Live stock prices that stay calm. Trades are batched each second and only the rows that changed repaint.",
-    shots: [{ src: "/images/compassrt_1.webp", w: 1440, h: 720, alt: "CompassRT live watchlist" }],
+    shots: [{ src: "/images/compassrt_1-c.webp", w: 1380, h: 512, alt: "CompassRT live watchlist" }],
   },
   {
     slug: "lazyxi", name: "LazyXI",
-    text: "Type one line and get a finished short video with script, voice and captions. In development.",
-    shots: [{ src: "/images/lazyxi-scenes.webp", w: 1440, h: 1020, alt: "LazyXI scene editor with a Gujarati script" }, { src: "/images/lazyxi-home.webp", w: 1440, h: 730, alt: "LazyXI home page" }],
+    text: "A reel maker for small shops, in English, Hindi and Gujarati. You walk through a library of reels, pick one, and an AI crew remakes it for you. Launching soon.",
+    shots: [{ src: "/images/lazyxi-library.webp", w: 1440, h: 860, alt: "LazyXI home page, a walk-through library of reels" }, { src: "/images/lazyxi-voice-phone.webp", w: 780, h: 1688, alt: "LazyXI on a phone, the voice artist at work" }],
   },
 ];
 

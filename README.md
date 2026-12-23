@@ -26,3 +26,5 @@ Use Node.js 22.13 or newer supported LTS. `npm run start` serves the production 
 ## Checks
 
 `npm run lint`, `npx tsc --noEmit`, `npm run build`, then `node scripts/portfolio-smoke.mjs` against a running server.
+
+Note: ascendxi.com has used several files in `public/images/` by direct link. Check there before renaming or deleting an image.

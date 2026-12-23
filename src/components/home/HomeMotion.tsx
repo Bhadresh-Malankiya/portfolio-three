@@ -100,6 +100,13 @@ export default function HomeMotion({ children }: { children: ReactNode }) {
           scrollTrigger: { trigger: "[data-fill]", start: "top 82%", end: "bottom 62%", scrub: 0.4 },
         });
 
+        // Shop rows pass each other.
+        ([[".row-a", 0, -1], [".row-b", -1, 0]] as const).forEach(([name, from, to]) => {
+          const rowEl = q(name)[0] as HTMLElement;
+          const spare = () => Math.max(0, rowEl.scrollWidth - vw());
+          gsap.fromTo(rowEl, { x: () => from * spare() }, { x: () => to * spare(), ease: "none", scrollTrigger: { trigger: rowEl, start: "top bottom", end: "bottom top", scrub: 0.6, invalidateOnRefresh: true } });
+        });
+
         q("[data-rise]").forEach(heading => {
           SplitText.create(heading, {
             type: "words", mask: "words", aria: "none", autoSplit: true,

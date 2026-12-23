@@ -66,12 +66,12 @@ export default function Opening() {
               <p>{role.body}</p>
               <div className="props">
                 {role.key === "full" && <>
-                  <Image src="/images/quzo_dashboard.png" alt="Quzo.ai assessment dashboard" width={1673} height={906} sizes="38vw" />
-                  <Image src="/images/quzo_response_report.png" alt="Quzo.ai response report" width={1673} height={906} sizes="30vw" />
+                  <Image src="/images/quzo_dashboard-c.webp" alt="Quzo.ai assessment dashboard" width={1610} height={652} sizes="38vw" />
+                  <Image src="/images/quzo_response_report-c.webp" alt="Quzo.ai response report" width={1600} height={905} sizes="30vw" />
                   <Image src="/images/collahead_1.webp" alt="Driver app with a live route" width={420} height={890} sizes="14vw" />
                 </>}
                 {role.key === "ai" && <>
-                  <Image src="/images/lazyxi-home.webp" alt="LazyXI: type one line, get a video" width={1440} height={730} sizes="38vw" />
+                  <Image src="/images/lazyxi-library.webp" alt="LazyXI home page, a walk-through library of reels" width={1440} height={860} sizes="38vw" />
                   <Image src="/images/helpdesk_1.png" alt="HelpXI support agent" width={1517} height={914} sizes="30vw" />
                   <Image src="/images/captured/vocalxi-mobile.webp" alt="VocalXI voice agent on a phone" width={390} height={844} sizes="14vw" />
                 </>}

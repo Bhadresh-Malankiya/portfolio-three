@@ -11,7 +11,7 @@ const jobs = [
 
 const stack = [
   ["Languages", "TypeScript, JavaScript, PHP, SQL"],
-  ["Interface", "React, Next.js, Vue.js, React Native, Tailwind CSS, Three.js"],
+  ["Interface", "React, Next.js, Vue.js, React Native, Tailwind CSS, Three.js, GSAP"],
   ["Backend", "Node.js, NestJS, Express, Laravel, REST, GraphQL, WebSockets"],
   ["Data", "PostgreSQL, MySQL, MongoDB, Redis, pgvector, DynamoDB"],
   ["AI", "OpenAI, Claude, Gemini, RAG, AI agents, MCP, voice agents"],
