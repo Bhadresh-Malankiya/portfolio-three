@@ -7,6 +7,8 @@ import { useEffect, useState } from "react";
 const LINKS = [
   { href: "/#work", label: "Work" },
   { href: "/#agents", label: "AI agents" },
+  { href: "/#systems", label: "Systems" },
+  { href: "/#ideas", label: "Ideas" },
   { href: "/#experience", label: "Experience" },
   { href: "/projects", label: "All projects" },
 ];
@@ -44,7 +46,7 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header className="nav" data-state={open ? "shown" : state} data-tone={pathname === "/" || pathname === "/contact" ? "dark" : "light"}>
+    <header className="nav" data-state={open ? "shown" : state} data-tone={pathname === "/contact" ? "dark" : "light"}>
       <nav aria-label="Main">
         <Link href="/" className="nav-name" onClick={() => setOpen(false)}>Bhadresh Malankiya</Link>
         <button type="button" className="nav-toggle" aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen(value => !value)}>

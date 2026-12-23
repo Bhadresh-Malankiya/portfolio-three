@@ -99,6 +99,19 @@ const editorial: Record<string, Partial<PortfolioProject>> = {
     narrative: [],
     visualNote: "This one runs in the background, so there is no product screen to show.",
   },
+  bachalo: {
+    problem: "Restaurants and caterers throw away good food every night, while NGOs nearby are looking for it. The food has only a few hours, so finding each other by phone is too slow.",
+    contribution: "I shaped the idea, wrote the rules, tried several visual directions and built a working demo as one app for phone and web.",
+    decisions: [
+      "Give customers, restaurants, caterers, NGOs, volunteers and the team their own screens, because each has a different job.",
+      "Sell first at a lower price, then offer what is left to NGOs for free.",
+      "Hand over with a four digit code, so nobody collects the wrong box.",
+      "Ask for the seal and the temperature at pickup, and show a serve-by time on every donation.",
+      "Work in English, Hindi, Gujarati and Hinglish.",
+    ],
+    outcomes: ["A full walk through the idea, from listing a dish to an NGO receiving it.", "Shops, prices and counts in the demo are samples."],
+    imageCaptions: ["The website.", "Food nearby, for a customer.", "One dish, with the time left to collect it.", "What a restaurant can do.", "Free meals for an NGO.", "Early direction with glass panels.", "Early direction in dark.", "Early direction that starts from a map."],
+  },
   "3d-storefronts": {
     problem: "Most small online shops look the same, and a visitor has no reason to remember one.",
     contribution: "I set the direction and the rules, and built the shared parts: the bag, the shop and the checks every page has to pass. Each site starts from one sentence: what does this page do that no other page does?",

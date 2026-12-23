@@ -17,7 +17,7 @@ export default function Closing() {
         </ul>
         <p>Available immediately. Based in Surat, India.</p>
       </div>
-      <Image className="closing-portrait" src="/images/portrait.webp" width={1168} height={1682} alt="" sizes="(max-width: 899px) 80vw, 46vw" />
+      <div className="woven"><Image src="/images/portrait-woven.webp" width={1100} height={1248} alt="" sizes="(max-width: 899px) 100vw, 52vw" /></div>
     </section>
   );
 }

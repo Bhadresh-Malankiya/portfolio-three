@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Accounting from "./Accounting";
 import { useEffect, useRef, useState } from "react";
 
 const script = [
@@ -13,7 +14,6 @@ const crew = [
   { name: "Project agents", href: "/projects/project-lifecycle-agents", does: "Research, plan and carry out client and product work with shared memory. Built on Mastra, run from Discord.", gate: "A person approves file changes, deletions and shell commands." },
   { name: "Reel crew", href: "/projects/lazyxi", does: "A script writer, an art director, a voice artist and an editor turn one line into a finished reel in LazyXI.", gate: "You can change every line before it is made." },
   { name: "Code reviewer", href: "/projects/ai-code-reviewer", does: "Reads each pull request against my written rules and gives a go or a no-go, with the reason.", gate: "A person merges." },
-  { name: "Accounting agent", href: "/projects/ai-accounting-agent", does: "Works inside a client's accounts with a short list of tools.", gate: "Separate security checks run before it acts." },
   { name: "Voice agent", href: "/projects/vocalxi", does: "Asks a form's questions aloud in English or Hindi and writes down the answers.", gate: "The person answering checks them first." },
   { name: "Support agent", href: "/projects/helpdesk-ai", does: "Watches a shared mailbox and answers customers when it is confident.", gate: "Everything else waits for the team." },
   { name: "Dev desk agent", href: "/projects/dev-desk-agent", does: "Links ClickUp tasks, GitHub and Discord, so work and updates stay in step.", gate: "" },
@@ -48,9 +48,10 @@ export default function Agents() {
   return (
     <section id="agents" className="agents" aria-labelledby="agents-title">
       <h2 id="agents-title" data-rise>My agents ask before they act</h2>
+      <div className="wave" aria-hidden="true" />
       <div className="agents-body">
         <div className="agents-copy">
-          <p>I build agents the way I would onboard a new hire: one job each, a short list of tools, and a person who signs off before anything changes.</p>
+          <p>I build agents the way I would onboard a new hire: one job each, a short list of tools, and a person who signs off before anything changes. OpenAI, Claude and Gemini do the work. People approve what matters.</p>
         </div>
         <div className="replay" ref={root}>
           <p className="replay-note">A short replay with a made-up task. You are the person signing off.</p>
@@ -68,7 +69,8 @@ export default function Agents() {
           </div>
         </div>
       </div>
-      <h3 className="crew-title">Agents I have built, and where a person steps in</h3>
+      <Accounting />
+      <h3 className="crew-title">More agents I have built, and where a person steps in</h3>
       <ul className="crew">
         {crew.map(agent => (
           <li key={agent.name}>

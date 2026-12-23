@@ -23,11 +23,6 @@ const pieces = [
     text: "Live stock prices that stay calm. Trades are batched each second and only the rows that changed repaint.",
     shots: [{ src: "/images/compassrt_1-c.webp", w: 1380, h: 512, alt: "CompassRT live watchlist" }],
   },
-  {
-    slug: "lazyxi", name: "LazyXI",
-    text: "A reel maker for small shops, in English, Hindi and Gujarati. You walk through a library of reels, pick one, and an AI crew remakes it for you. Launching soon.",
-    shots: [{ src: "/images/lazyxi-library.webp", w: 1440, h: 860, alt: "LazyXI home page, a walk-through library of reels" }, { src: "/images/lazyxi-voice-phone.webp", w: 780, h: 1688, alt: "LazyXI on a phone, the voice artist at work" }],
-  },
 ];
 
 /** The work hangs on one long wall. Scrolling walks along it. */
@@ -38,7 +33,7 @@ export default function Wall() {
         <div className="wall-track">
           <header className="wall-head">
             <h2 id="work-title">The work, up close</h2>
-            <p>Two products I led at ExpressTech, one client build and two of my own. Each one opens a case study with the problem, the decisions and what changed.</p>
+            <p>Two products I led at ExpressTech, one of my own and one client build. Each one opens a case study with the problem, the decisions and what changed.</p>
           </header>
           {pieces.map(piece => (
             <article key={piece.slug} className={`piece piece-${piece.slug}`}>

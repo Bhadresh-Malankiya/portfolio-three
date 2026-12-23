@@ -1,6 +1,14 @@
 // Auto-generated real pixel dimensions for every project screenshot —
 // lets the gallery size each frame to its own photo instead of a fixed box.
 export const imageDimensions: Record<string, { w: number; h: number }> = {
+  "/images/bachalo-home.webp": { w: 1800, h: 960 },
+  "/images/bachalo-food-phone.webp": { w: 780, h: 1688 },
+  "/images/bachalo-dish-phone.webp": { w: 780, h: 1688 },
+  "/images/bachalo-shop-phone.webp": { w: 780, h: 1688 },
+  "/images/bachalo-ngo-phone.webp": { w: 780, h: 1688 },
+  "/images/bachalo-design-glass-phone.webp": { w: 780, h: 1688 },
+  "/images/bachalo-design-dark-phone.webp": { w: 780, h: 1688 },
+  "/images/bachalo-design-map-phone.webp": { w: 780, h: 1688 },
   "/images/bps_1.png": { w: 330, h: 746 },
   "/images/bps_10.png": { w: 342, h: 756 },
   "/images/bps_11.png": { w: 272, h: 588 },

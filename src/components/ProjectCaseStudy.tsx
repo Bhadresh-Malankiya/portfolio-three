@@ -13,6 +13,26 @@ const paths: Record<string, { title: string; steps: [string, string][] }> = {
       ["Answers have their own database.", "Submissions go straight to a separate PostgreSQL store."],
     ],
   },
+  "extendedforms-io": {
+    title: "How it stays up all day",
+    steps: [
+      ["A load balancer in front.", "Visitors are spread across several servers. If one stops, the others take its share."],
+      ["Auto scaling.", "Machines are added when the day gets busy and removed when it is quiet."],
+      ["Redis answers first.", "Seventy percent of database reads disappeared."],
+      ["A database with a stand-in.", "Several nodes and regular backups."],
+      ["Slow work waits in a queue.", "Exam invitations go out through Kafka, away from the people using the page."],
+    ],
+  },
+  "ai-accounting-agent": {
+    title: "One question, step by step",
+    steps: [
+      ["Who is asking.", "Plain code confirms the person first. The model never decides whose records to open."],
+      ["Is the request safe.", "A second model reads the message for tricks before the agent sees it."],
+      ["A short list of tools.", "The agent can read that client's invoices. Everything it was not given is refused."],
+      ["Is the answer safe.", "Another check reads the reply before it leaves."],
+      ["Money and advice stop here.", "A payment is a secure link, never a card number. A tax opinion waits for the accountant."],
+    ],
+  },
   compassrt: {
     title: "How a trade reaches the screen",
     steps: [

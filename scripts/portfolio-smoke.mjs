@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 
 const base = process.env.PORTFOLIO_TEST_URL || "http://localhost:3000";
-const routes = ["/", "/projects", "/projects/extendedforms-io", "/projects/quzo-ai", "/projects/compassrt", "/projects/hey-buddy", "/projects/ai-code-reviewer", "/contact", "/field-guide", "/field-guide/cracking-dsa-and-interviews"];
+const routes = ["/", "/projects", "/projects/extendedforms-io", "/projects/quzo-ai", "/projects/compassrt", "/projects/hey-buddy", "/projects/bachalo", "/projects/ai-accounting-agent", "/projects/ai-code-reviewer", "/contact", "/field-guide", "/field-guide/cracking-dsa-and-interviews"];
 await mkdir("test-results", { recursive: true });
 const browser = await chromium.launch();
 const errors = [];
@@ -56,7 +56,7 @@ try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...options });
     const still = await context.newPage();
     await still.goto(base + "/", { waitUntil: "load" });
-    for (const text of ["Full stack, end to end", "Lead of a team of five", "ExtendedForms", "HQ Infosystem"]) assert.ok(await still.getByText(text).first().isVisible(), `${JSON.stringify(options)}: ${text}`);
+    for (const text of ["Full stack, end to end", "I keep every department pulling the same way", "Quzo.ai, built for the rush", "Good food should not end up in a bin", "ExtendedForms", "HQ Infosystem"]) assert.ok(await still.getByText(text).first().isVisible(), `${JSON.stringify(options)}: ${text}`);
     await still.screenshot({ path: `test-results/${options.reducedMotion ? "reduced" : "nojs"}.jpg`, type: "jpeg", quality: 60, fullPage: true });
     await context.close();
   }
