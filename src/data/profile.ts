@@ -14,6 +14,8 @@ export const profile = {
   availability: "Available immediately",
   currentRole: "Senior Full Stack Engineer · Technical Lead",
   yearsExperience: 8,
+  metaDescription:
+    "Senior full stack engineer and tech lead. 8+ years building SaaS, AI agents and systems that scale with React, Next.js, Node.js and AWS. Led a team of five.",
   summary:
     "Senior Full Stack Engineer and Technical Lead with 8+ years building SaaS on Node.js, React, Next.js and TypeScript. At ExpressTech Systems I led engineering on ExtendedForms.io (400K+ users, 10M+ online exams) and built Quzo.ai, an AI assessment platform, from first commit to launch. I lead teams of five, own production performance and reliability, and ship LLM features with OpenAI, Claude and Gemini.",
   coreStrengths: [
@@ -39,7 +41,6 @@ export const profile = {
     "Question creation cut from 30 min to 30 sec on Quzo.ai",
     "Team of 5 engineers led",
     "Public API v1 and v2 shipped",
-    "Traced a ~25K-request load-test outage to PHP-FPM worker limits",
   ],
   certifications: [
     "Turing Certified Full Stack Developer",

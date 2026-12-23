@@ -1,57 +1,38 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CornerDownRight } from "lucide-react";
-import ProjectCard from "@/components/ProjectCard";
-import ProjectMotif from "@/components/ProjectMotif";
 import { portfolioProjects, selectedWork } from "@/data/portfolio";
-import { getProjectWorld } from "@/data/project-themes";
 
-const projects = [...selectedWork, ...portfolioProjects.filter(project => !selectedWork.some(selected => selected.slug === project.slug))];
-
-const filters = [
-  "All work",
-  "Production work",
-  "Experiments and R&D",
-] as const;
-
-type Filter = (typeof filters)[number];
-const matches = (project: { experiment?: boolean }, filter: Filter) =>
-  filter === "All work" ||
-  (filter === "Experiments and R&D" ? Boolean(project.experiment) : !project.experiment);
+const projects = [...selectedWork, ...portfolioProjects.filter(project => !selectedWork.includes(project))];
+const filters = {
+  "Everything": () => true,
+  "In production or delivered": (p: { experiment?: boolean }) => !p.experiment,
+  "My own builds and experiments": (p: { experiment?: boolean }) => Boolean(p.experiment),
+} as const;
+type Filter = keyof typeof filters;
 
 export default function ProjectIndex() {
-  const [filter, setFilter] = useState<Filter>("All work");
-  const [activeSlug, setActiveSlug] = useState(projects[0].slug);
-  const visible = projects.filter(project => matches(project, filter));
-  const active = visible.find(project => project.slug === activeSlug) ?? visible[0];
-  const world = active ? getProjectWorld(active.slug) : undefined;
+  const [filter, setFilter] = useState<Filter>("Everything");
+  const visible = projects.filter(filters[filter]);
   return (
-    <div className="project-directory">
-      <div className="directory-filters" role="group" aria-label="Filter projects by contribution">
-        {filters.map(item => (
-          <button key={item} onClick={() => setFilter(item)} aria-pressed={filter === item} aria-controls="project-directory-list">
-            {item}<span aria-hidden="true">{projects.filter(project => matches(project, item)).length}</span>
-          </button>
+    <>
+      <div className="filters" role="group" aria-label="Filter projects">
+        {(Object.keys(filters) as Filter[]).map(name => <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)}>{name}</button>)}
+      </div>
+      <p className="skip-status" role="status" style={{ position: "absolute", left: -9999 }}>{visible.length} projects shown</p>
+      <ul className="index">
+        {visible.map(project => (
+          <li key={project.slug}>
+            <Link href={`/projects/${project.slug}`}>
+              <h2>{project.name}</h2>
+              <p>{project.oneLiner}</p>
+              {project.images?.[0] && <Image src={project.images[0]} alt="" width={300} height={172} sizes="150px" />}
+            </Link>
+          </li>
         ))}
-      </div>
-      <div className="directory-status"><span role="status" aria-live="polite">{visible.length} {visible.length === 1 ? "project" : "projects"} in view</span><span>Each one has a story <CornerDownRight size={13} /></span></div>
-      <div className="directory-layout">
-        <ol className="directory-list" id="project-directory-list" aria-label={`${filter} project directory`}>
-          {visible.map(project => <ProjectCard key={project.slug} project={project} index={projects.indexOf(project)} active={active?.slug === project.slug} onActivate={() => setActiveSlug(project.slug)} />)}
-        </ol>
-        {active && world && <aside className="directory-preview" aria-label="Selected project preview" style={{ "--preview-paper": world.paper, "--preview-soft": world.soft, "--preview-ink": world.ink, "--preview-accent": world.accent } as CSSProperties}>
-          <div className="directory-preview-tab"><span>Project file</span><span>{String(projects.indexOf(active) + 1).padStart(2, "0")} / {projects.length}</span></div>
-          <div className={`directory-preview-art preview-${world.motif}`}>
-            <div className="directory-art-ruler" aria-hidden="true"><span>01</span><i /><span>02</span><i /><span>03</span></div>
-            {active.images?.[0] ? <div className={`directory-preview-image ${active.frame === "phone" ? "is-phone" : ""}`}><Image src={active.images[0]} alt={`${active.name} product screen`} fill sizes="(min-width: 1200px) 540px, 45vw" className="object-contain" /></div> : <div className="directory-preview-concept"><span>{active.name.slice(0, 1)}</span><ProjectMotif motif={active.motif} accent="text-current" className="directory-preview-motif" /></div>}
-            <span className="directory-art-label">{active.images?.length ? "Inside the product" : "Engineering study"}</span>
-          </div>
-          <div className="directory-preview-copy"><p className="directory-preview-category">{active.category} / {active.experiment ? "Experiment" : active.kind}</p><h2>{active.name}</h2><p>{active.oneLiner}</p><div className="directory-preview-tools">{active.tech.slice(0, 3).map(tech => <span key={tech}>{tech}</span>)}</div><Link href={`/projects/${active.slug}`}>Open the project <ArrowUpRight size={17} /></Link></div>
-        </aside>}
-      </div>
-    </div>
+      </ul>
+    </>
   );
 }

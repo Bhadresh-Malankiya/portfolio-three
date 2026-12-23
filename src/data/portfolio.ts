@@ -313,7 +313,7 @@ export const portfolioProjects: PortfolioProject[] = [
         ...p,
         metrics: [],
         problem: p.oneLiner,
-        contribution: p.role,
+        contribution: p.narrative[0] ?? p.role,
         decisions: [],
         outcomes: [],
         // Legacy narratives contain historical claims without attached evidence.

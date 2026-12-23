@@ -1,21 +1,28 @@
-import Hero from "@/components/Hero";
-import DeviceGallery from "@/components/DeviceGallery";
-import LifePanel from "@/components/LifePanel";
-import ContactCTA from "@/components/ContactCTA";
-import SystemJourney from "@/components/SystemJourney";
-import { AIEngineeringSection, ChallengesSection } from "@/components/HomeSections";
+import Opening from "@/components/home/Opening";
+import Wall from "@/components/home/Wall";
+import Speed from "@/components/home/Speed";
+import Agents from "@/components/home/Agents";
+import Clients from "@/components/home/Clients";
+import Career from "@/components/home/Career";
+import Closing from "@/components/Closing";
+import HomeMotion from "@/components/home/HomeMotion";
+import JsonLd from "@/components/JsonLd";
+import { profile } from "@/data/profile";
+
 export default function Home() {
+  const url = `https://${profile.site}`;
   return (
     <>
-      <Hero />
-      <DeviceGallery />
-      <SystemJourney />
-      <AIEngineeringSection />
-      <LifePanel />
-      <ChallengesSection />
-      <section id="contact" className="page-shell section-space scroll-mt-20">
-        <ContactCTA />
-      </section>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "ProfilePage", url, mainEntity: { "@id": `${url}/#person` } }} />
+      <HomeMotion>
+        <Opening />
+        <Wall />
+        <Speed />
+        <Agents />
+        <Clients />
+        <Career />
+        <Closing />
+      </HomeMotion>
     </>
   );
 }

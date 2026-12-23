@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProjectCaseStudy from "@/components/ProjectCaseStudy";
-import "@/app/project-worlds.css";
 import JsonLd from "@/components/JsonLd";
 import { portfolioProjects as projects } from "@/data/portfolio";
 import { profile } from "@/data/profile";
@@ -20,7 +19,7 @@ export async function generateMetadata({
   if (!project) return {};
   return {
     title: project.name,
-    description: `${project.oneLiner} ${project.metrics.map((m) => `${m.value} ${m.label}`).join(", ")}`,
+    description: `${project.oneLiner} ${project.tech.slice(0, 4).join(", ")}. Case study by Bhadresh Malankiya.`,
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
       title: `${project.name} | Bhadresh Malankiya`,

@@ -1,155 +1,97 @@
-import type { Metadata } from "next";
-import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import "./globals.css";
-import "./portfolio-theme.css";
-import "./exhibition.css";
-import "./refinement.css";
+import "./site.css";
 import SmoothScroll from "@/components/SmoothScroll";
-import QuickContact from "@/components/QuickContact";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { profile } from "@/data/profile";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  axes: ["opsz", "SOFT", "WONK"],
-  weight: "variable",
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-plex-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+// Archivo, variable width and weight. The width axis is part of the design.
+const archivo = localFont({
+  src: "./fonts/archivo.woff2",
+  variable: "--font-archivo",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
   display: "swap",
 });
 
 const siteUrl = `https://${profile.site}`;
+const title = "Bhadresh Malankiya | Senior Full Stack Engineer & Tech Lead";
+
+export const viewport: Viewport = { themeColor: "#741434" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: "Bhadresh Malankiya | Senior Full Stack Engineer & Tech Lead",
-    template: "%s | Bhadresh Malankiya",
-  },
-  description: profile.summary,
-  keywords: [
-    "Bhadresh Malankiya",
-    "Bhadreshkumar Malankiya",
-    "Senior Full Stack Engineer",
-    "Technical Lead",
-    "Node.js",
-    "Laravel",
-    "PHP",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "LLM integration",
-    "RAG",
-    "ExtendedForms.io",
-    "Quzo.ai",
-    "HelpDesk AI",
-    "Next.js developer portfolio",
-    "AI product engineer Surat",
-  ],
+  title: { default: title, template: "%s | Bhadresh Malankiya" },
+  description: profile.metaDescription,
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
   alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true },
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   openGraph: {
-    title: "Bhadresh Malankiya | Senior Full Stack Engineer & Tech Lead",
-    description:
-      "Senior Full Stack Engineer and Tech Lead with 8+ years building SaaS, APIs and AI products. Led ExtendedForms.io (400K+ users) and built Quzo.ai.",
-    type: "website",
+    title,
+    description: profile.metaDescription,
+    type: "profile",
+    firstName: "Bhadresh",
+    lastName: "Malankiya",
     url: siteUrl,
     siteName: "Bhadresh Malankiya",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Bhadresh Malankiya | Senior Full Stack Engineer & Tech Lead",
-    description: profile.summary,
-  },
+  twitter: { card: "summary_large_image", title, description: profile.metaDescription },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${plexSans.variable} ${plexMono.variable}`}
-    >
-      <body className="relative overflow-x-clip portfolio-theme">
-        <noscript><style>{`.workbench-poster{opacity:1!important;transform:none!important}.flight-story{height:auto!important}.flight-theatre{position:relative!important}`}</style></noscript>
+    <html lang="en" className={archivo.variable}>
+      <body>
         <JsonLd
           data={{
             "@context": "https://schema.org",
-            "@type": "Person",
-            name: profile.name,
-            alternateName: profile.shortName,
-            jobTitle: profile.role,
-            description: profile.summary,
-            url: siteUrl,
-            email: `mailto:${profile.email}`,
-            telephone: profile.phone,
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: profile.location,
-            },
-            knowsAbout: [
-              "Full Stack Development",
-              "Next.js",
-              "React",
-              "Node.js",
-              "AI Integrations",
-              "Software Architecture",
-              "Data Visualization",
+            "@graph": [
+              {
+                "@type": "Person",
+                "@id": `${siteUrl}/#person`,
+                name: "Bhadresh Malankiya",
+                alternateName: profile.name,
+                jobTitle: ["Senior Full Stack Engineer", "Technical Lead"],
+                description: profile.summary,
+                url: siteUrl,
+                image: `${siteUrl}/images/portrait.webp`,
+                email: `mailto:${profile.email}`,
+                telephone: profile.phone,
+                address: { "@type": "PostalAddress", addressLocality: "Surat", addressRegion: "Gujarat", addressCountry: "IN" },
+                alumniOf: { "@type": "CollegeOrUniversity", name: "Gujarat Technological University" },
+                knowsAbout: [
+                  "Full stack development", "React", "Next.js", "Node.js", "NestJS", "TypeScript", "Laravel",
+                  "PostgreSQL", "Redis", "AWS", "AI agents", "Large language models", "Retrieval-augmented generation",
+                  "Voice AI", "System design", "Web performance", "Engineering leadership",
+                ],
+                sameAs: [profile.linkedin, profile.github],
+              },
+              {
+                "@type": "WebSite",
+                "@id": `${siteUrl}/#website`,
+                name: "Bhadresh Malankiya",
+                url: siteUrl,
+                description: profile.metaDescription,
+                publisher: { "@id": `${siteUrl}/#person` },
+              },
             ],
-            sameAs: [profile.linkedin, profile.github],
           }}
         />
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: "Bhadresh Malankiya",
-            url: siteUrl,
-            description: profile.summary,
-            author: { "@type": "Person", name: profile.name },
-          }}
-        />
-        <div className="grain" aria-hidden="true" />
         <SmoothScroll>
-          <a className="skip-link" href="#main-content">
-            Skip to content
-          </a>
+          <a className="skip-link" href="#main-content">Skip to content</a>
           <Nav />
-          <main id="main-content" className="relative z-10">
-            {children}
-          </main>
+          <main id="main-content">{children}</main>
           <Footer />
         </SmoothScroll>
-        <div className="original-artifacts">
-          <QuickContact />
-        </div>
         <Analytics />
         <SpeedInsights />
       </body>
