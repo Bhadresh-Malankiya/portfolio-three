@@ -30,6 +30,7 @@ export default function Nav() {
       if (y < 40) setState("top");
       else if (y > last + 4) setState("hidden");
       else if (y < last - 4) setState("shown");
+      else setState(now => (now === "top" ? "hidden" : now)); // opened part-way down, from a link
       last = y;
     };
     onScroll();
