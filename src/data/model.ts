@@ -56,6 +56,7 @@ export const skills: { name: string; match: RegExp; at?: string; href?: string }
   { name: "AWS", match: /\b(aws|amazon web services)\b/i, at: "ExtendedForms", href: "/#systems" },
   { name: "Azure", match: /\bazure\b/i, at: "WebStack", href: "/projects/webstack" },
   { name: "Docker", match: /\bdocker\b/i, at: "LazyXI", href: "/projects/lazyxi" },
+  { name: "Kubernetes", match: /\b(kubernetes|k8s)\b/i, at: "ZWOPR", href: "/projects/zwopr" },
   { name: "CI/CD", match: /\bci ?\/? ?cd\b/i, at: "Experience", href: "/#experience" },
   { name: "Microservices", match: /\bmicro-?services?\b/i, at: "Quzo.ai", href: "/#systems" },
   { name: "System design", match: /\b(system design|architect(ure|ing)?|scalab\w+|distributed)\b/i, at: "Systems", href: "/#systems" },
@@ -70,6 +71,6 @@ export const skills: { name: string; match: RegExp; at?: string; href?: string }
   { name: "Java", match: /\bjava\b/i }, { name: "Spring", match: /\bspring( ?boot)?\b/i }, { name: "Go", match: /\bgolang\b|\bGo\b(?=[,/)]| (services?|lang|developer|programming))/ },
   { name: "C# and .NET", match: /c#|\.net\b/i }, { name: "Rust", match: /\brust\b/i }, { name: "Ruby", match: /\bruby\b/i }, { name: "Scala", match: /\bscala\b/i },
   { name: "Swift", match: /\bswift\b/i }, { name: "Kotlin", match: /\bkotlin\b/i }, { name: "Flutter", match: /\bflutter\b/i }, { name: "Terraform", match: /\bterraform\b/i },
-  { name: "CloudFormation", match: /\bcloudformation\b/i }, { name: "Kubernetes", match: /\b(kubernetes|k8s)\b/i }, { name: "Google Cloud", match: /\b(gcp|google cloud)\b/i }, { name: "Django", match: /\bdjango\b/i },
+  { name: "CloudFormation", match: /\bcloudformation\b/i }, { name: "Google Cloud", match: /\b(gcp|google cloud)\b/i }, { name: "Django", match: /\bdjango\b/i },
   { name: "Playwright", match: /\bplaywright\b/i }, { name: "SAP", match: /\bSAP\b/ }, { name: "Salesforce", match: /\bsalesforce\b/i }, { name: "PyTorch", match: /\bpytorch\b/i }, { name: "Elasticsearch", match: /\belastic ?search\b/i }, { name: "Svelte", match: /\bsvelte\b/i }, { name: "Shopify", match: /\bshopify\b/i }, { name: "Hadoop or Spark", match: /\b(hadoop|spark)\b/i },
 ];

@@ -71,7 +71,6 @@ export const projects: Project[] = [
     slug: "vocalxi",
     name: "VocalXI",
     experiment: true,
-    url: "https://vocalxi.com",
     category: "Voice AI",
     kind: "Personal build",
     oneLiner:
@@ -92,7 +91,7 @@ export const projects: Project[] = [
       "Browser voice conversations work end to end today. The Google Forms connector is in staging and telephone calling is next on the roadmap.",
     ],
     role: "Product engineer: design, voice AI, backend and deployment",
-    status: "Early access · browser voice live · Google Forms connector in staging",
+    status: "Browser voice live · Google Forms connector in staging",
     images: ["/images/vocalxi-home-c.webp", "/images/vocalxi-review-c.webp", "/images/vocalxi-dashboard_1.webp", "/images/vocalxi-dashboard_2.webp"],
   },
   {

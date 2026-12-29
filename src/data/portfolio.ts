@@ -308,7 +308,6 @@ const editorial: Record<string, Partial<PortfolioProject>> = {
 const vocalxi: PortfolioProject = {
   slug: "vocalxi",
   name: "VocalXI",
-  url: "https://vocalxi.com",
   category: "Voice AI",
   kind: "Personal build",
   experiment: true,
@@ -316,8 +315,8 @@ const vocalxi: PortfolioProject = {
   featured: true,
   oneLiner: "A voice-first way to answer forms through a guided conversation.",
   role: "Product engineer · design, voice AI, backend and deployment",
-  status: "Early access · browser voice live · Google Forms connector in staging",
-  tech: ["TypeScript", "Next.js", "FastAPI", "PostgreSQL", "Deepgram", "Claude"],
+  status: "Browser voice live · Google Forms connector in staging",
+  tech: ["TypeScript", "Next.js", "Python", "PostgreSQL", "Claude"],
   metrics: [],
   problem:
     "Forms can be time-consuming to read and complete, especially when a conversation would feel more natural.",
