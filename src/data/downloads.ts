@@ -9,9 +9,9 @@ export const downloads = {
     subtitle: "Senior Software Engineer · AI Forward Deployed Engineer",
     file: "/downloads/bhadresh-malankiya-resume.pdf",
     filename: "Bhadresh-Malankiya-Resume.pdf",
-    sizeLabel: "148 KiB",
-    pages: 1,
-    stats: ["1 page", "8+ years, focused"],
+    sizeLabel: "48 KiB",
+    pages: 2,
+    stats: ["2 pages", "8+ years, focused"],
     cta: "Download the résumé",
   },
 } as const;
