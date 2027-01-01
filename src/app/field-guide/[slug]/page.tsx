@@ -22,7 +22,7 @@ export async function generateMetadata({
     description: guide.intro,
     alternates: { canonical: `/field-guide/${guide.slug}` },
     openGraph: {
-      title: `${guide.title} | Bhadresh Malankiya`,
+      title: `${guide.title} | Bhadreshkumar Malankiya`,
       description: guide.intro,
       type: "article",
       url: `/field-guide/${guide.slug}`,

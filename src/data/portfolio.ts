@@ -3,7 +3,7 @@ import { projects as archive, type Project } from "@/data/projects";
 import { profile } from "@/data/profile";
 
 export const identity = {
-  name: "Bhadresh Malankiya",
+  name: "Bhadreshkumar Malankiya",
   role: "Senior Software Engineer / Technical Lead, Full Stack",
   summary:
     "I build and lead SaaS products end to end: frontend, backend, AI features and deployment. Four years leading engineering on ExtendedForms.io (400K+ users) and building Quzo.ai from first commit to launch.",
@@ -79,8 +79,10 @@ const editorial: Record<string, Partial<PortfolioProject>> = {
     problem: "An agent that works with a company's accounts can do real damage if it has too much freedom or follows a bad instruction.",
     contribution: "I built the agent for a client. Most of the work went into controlling what it can reach and checking what it wants to do.",
     decisions: [
+      "Role based and attribute based access control (RBAC and ABAC) decide what each person may open.",
       "Give the agent a short list of tools and nothing more.",
-      "Use separate model calls to check for security problems before the agent acts.",
+      "Use separate model calls to check each request before the agent acts, and each reply before it leaves.",
+      "Test the answers with evals.",
       "Treat control as the main feature.",
     ],
     outcomes: ["An accounting agent that works inside clear limits."],
@@ -123,7 +125,7 @@ const editorial: Record<string, Partial<PortfolioProject>> = {
       "Make a complete still version for people who turn motion off.",
       "Test on phone and desktop, frame by frame, before a page counts as finished.",
     ],
-    outcomes: ["Ten finished sites across sarees, gadgets, sweets, ayurveda, fragrance, solar, pharmacy and immigration.", "No two share a concept, a layout or a colour pair."],
+    outcomes: ["79 designs for 29 kinds of business, from sarees, sweets and gadgets to solar, clinics and real estate.", "Every one starts from its own idea."],
     narrative: ["Brand names, products and prices in these designs are samples."],
     imageCaptions: ["One thread of oil runs down the whole page.", "Earbuds that switch the street off.", "A saree for each weekday, on a cupboard rail.", "See inside before you buy.", "The earbud comes apart in live 3D.", "The same page on a phone.", "One saree in three lights.", "A sweet shop that opens at four in the morning.", "One line of batter draws a jalebi.", "The sweet shop on a phone.", "Drag the sun and the page obeys.", "A dry page waiting for rain.", "A pharmacy with one big button."],
   },
@@ -376,11 +378,14 @@ for (const project of portfolioProjects) {
 }
 
 export const selectedWork = [
-  "extendedforms-io",
+  "ai-accounting-agent",
   "quzo-ai",
-  "lazyxi",
   "vocalxi",
+  "lazyxi",
+  "project-lifecycle-agents",
+  "extendedforms-io",
   "compassrt",
+  "3d-storefronts",
 ].map((slug) => portfolioProjects.find((p) => p.slug === slug)!);
 
 export const expertise = [

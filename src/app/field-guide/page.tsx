@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "Two chapters written directly for people earlier in their own career: cracking DSA and technical interviews, and landing a first job with no track record yet.",
   alternates: { canonical: "/field-guide" },
   openGraph: {
-    title: "Field Guide | Bhadresh Malankiya",
+    title: "Field Guide | Bhadreshkumar Malankiya",
     description:
       "Written directly to you, not about him, DSA/interview prep and landing a first job.",
     type: "website",

@@ -4,10 +4,10 @@ import ProjectIndex from "@/components/ProjectIndex";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "SaaS, AI and enterprise products built and led by Bhadresh Malankiya, Senior Software Engineer and Technical Lead.",
+    "SaaS, AI and enterprise products built and led by Bhadreshkumar Malankiya, Senior Software Engineer and Technical Lead.",
   alternates: { canonical: "/projects" },
   openGraph: {
-    title: "Projects | Bhadresh Malankiya",
+    title: "Projects | Bhadreshkumar Malankiya",
     description:
       "SaaS, voice AI, e-commerce, and client projects by Bhadreshkumar Malankiya.",
     type: "website",

@@ -5,7 +5,7 @@ import { downloads } from "@/data/downloads";
 export default function Footer() {
   return (
     <footer className="footer">
-      <p>Bhadresh Malankiya, {new Date().getFullYear()}</p>
+      <p>Bhadreshkumar Malankiya, {new Date().getFullYear()}</p>
       <ul>
         <li><Link href="/projects">All projects</Link></li>
         <li><Link href="/field-guide">Interview guides</Link></li>

@@ -19,10 +19,10 @@ export async function generateMetadata({
   if (!project) return {};
   return {
     title: project.name,
-    description: `${project.oneLiner} ${project.tech.slice(0, 4).join(", ")}. Case study by Bhadresh Malankiya.`,
+    description: `${project.oneLiner} ${project.tech.slice(0, 4).join(", ")}. Case study by Bhadreshkumar Malankiya.`,
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
-      title: `${project.name} | Bhadresh Malankiya`,
+      title: `${project.name} | Bhadreshkumar Malankiya`,
       description: project.oneLiner,
       type: "article",
       url: `/projects/${project.slug}`,

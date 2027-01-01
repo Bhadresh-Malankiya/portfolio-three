@@ -5,11 +5,11 @@
 export const downloads = {
   resume: {
     kicker: "The résumé",
-    title: "Bhadresh Malankiya",
+    title: "Bhadreshkumar Malankiya",
     subtitle: "Senior Software Engineer / Technical Lead, Full Stack",
     file: "/downloads/bhadresh-malankiya-resume.pdf",
-    filename: "Bhadresh-Malankiya-Resume.pdf",
-    sizeLabel: "55 KiB",
+    filename: "Bhadreshkumar-Malankiya-Resume.pdf",
+    sizeLabel: "56 KiB",
     pages: 2,
     stats: ["2 pages", "Building since 2018"],
     cta: "Download the résumé",

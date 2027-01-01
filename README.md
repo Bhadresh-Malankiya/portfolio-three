@@ -1,4 +1,4 @@
-# Bhadresh Malankiya, portfolio
+# Bhadreshkumar Malankiya, portfolio
 
 Next.js 16, React 19, TypeScript, GSAP (ScrollTrigger, SplitText) and Lenis. No WebGL on the main site.
 

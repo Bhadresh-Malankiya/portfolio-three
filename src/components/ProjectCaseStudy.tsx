@@ -28,7 +28,7 @@ const paths: Record<string, { title: string; steps: [string, string][] }> = {
   "ai-accounting-agent": {
     title: "One question, step by step",
     steps: [
-      ["Who is asking.", "Plain code confirms the person first. The model never decides whose records to open."],
+      ["Who is asking.", "Plain code confirms the person first. Role and attribute rules (RBAC and ABAC) decide whose records may open. The model never does."],
       ["Is the request safe.", "A second model reads the message for tricks before the agent sees it."],
       ["A short list of tools.", "The agent can read that client's invoices. Everything it was not given is refused."],
       ["Is the answer safe.", "Another check reads the reply before it leaves."],

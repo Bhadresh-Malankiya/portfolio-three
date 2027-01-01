@@ -18,13 +18,13 @@ const host = localFont({
 });
 
 const siteUrl = `https://${profile.site}`;
-const title = "Bhadresh Malankiya | Senior Software Engineer / Technical Lead, Full Stack";
+const title = "Bhadreshkumar Malankiya | Senior Software Engineer / Technical Lead, Full Stack";
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: title, template: "%s | Bhadresh Malankiya" },
+  title: { default: title, template: "%s | Bhadreshkumar Malankiya" },
   description: profile.metaDescription,
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
@@ -38,10 +38,10 @@ export const metadata: Metadata = {
     title,
     description: profile.metaDescription,
     type: "profile",
-    firstName: "Bhadresh",
+    firstName: "Bhadreshkumar",
     lastName: "Malankiya",
     url: siteUrl,
-    siteName: "Bhadresh Malankiya",
+    siteName: "Bhadreshkumar Malankiya",
   },
   twitter: { card: "summary_large_image", title, description: profile.metaDescription },
 };
@@ -57,8 +57,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               {
                 "@type": "Person",
                 "@id": `${siteUrl}/#person`,
-                name: "Bhadresh Malankiya",
-                alternateName: profile.name,
+                name: "Bhadreshkumar Malankiya",
+                alternateName: "Bhadresh Malankiya",
                 jobTitle: ["Senior Software Engineer", "Technical Lead"],
                 description: profile.summary,
                 url: siteUrl,
@@ -77,7 +77,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               {
                 "@type": "WebSite",
                 "@id": `${siteUrl}/#website`,
-                name: "Bhadresh Malankiya",
+                name: "Bhadreshkumar Malankiya",
                 url: siteUrl,
                 description: profile.metaDescription,
                 publisher: { "@id": `${siteUrl}/#person` },

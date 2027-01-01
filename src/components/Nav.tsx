@@ -48,7 +48,7 @@ export default function Nav() {
   return (
     <header className="nav" data-state={open ? "shown" : state}>
       <nav aria-label="Main">
-        <Link href="/" className="nav-name" onClick={() => setOpen(false)}>Bhadresh Malankiya</Link>
+        <Link href="/" className="nav-name" onClick={() => setOpen(false)}>Bhadreshkumar Malankiya</Link>
         <button type="button" className="nav-toggle" aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen(value => !value)}>
           {open ? "Close" : "Menu"}
         </button>
