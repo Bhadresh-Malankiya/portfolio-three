@@ -1,10 +1,10 @@
 export const profile = {
   name: "Bhadreshkumar Malankiya",
   shortName: "Bhadresh",
-  role: "Senior Software Engineer · AI Forward Deployed Engineer",
+  role: "Senior Software Engineer / Technical Lead, Full Stack",
   tagline: "Senior Software Engineer",
   subtitle:
-    "Eight years building SaaS products with Node.js, React and TypeScript. I own production reliability and ship LLM features that people use every day.",
+    "Eight years building SaaS products with React, TypeScript and Node.js on AWS. I own production reliability and ship LLM features that people use every day.",
   location: "Surat, Gujarat, India",
   email: "bhadreshm3418@gmail.com",
   phone: "+91 73593 59602",
@@ -12,12 +12,12 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/bhadresh-malankiya",
   github: "https://github.com/Bhadresh-Malankiya",
   availability: "Available immediately",
-  currentRole: "Senior Software Engineer · AI Forward Deployed Engineer",
+  currentRole: "Senior Software Engineer / Technical Lead, Full Stack",
   yearsExperience: 8,
   metaDescription:
-    "Senior software engineer and AI forward deployed engineer. 8+ years building SaaS, AI agents and systems that scale with React, Next.js, Node.js and AWS.",
+    "Senior software engineer and technical lead, full stack. 8+ years building SaaS in React, TypeScript and Node.js on AWS, with CI/CD, automated testing and LLM features.",
   summary:
-    "Senior Software Engineer and AI Forward Deployed Engineer with 8+ years building SaaS on Node.js, React, Next.js and TypeScript. At ExpressTech Systems I led engineering on ExtendedForms.io (400K+ users, 10M+ online exams) and built Quzo.ai, an AI assessment platform, from first commit to launch. I work with customers, own production performance and reliability, and ship LLM features with OpenAI, Claude and Gemini.",
+    "Senior full stack engineer and technical lead with 8+ years building SaaS in React, TypeScript and Node.js on AWS. I work with customers to find the real problem, design the system, review code, mentor engineers and run it all in production. At ExpressTech Systems I led engineering on ExtendedForms.io (400K+ users, 10M+ online exams) and built Quzo.ai, an AI assessment platform, from first commit to launch. I ship LLM features with OpenAI, Claude and Gemini.",
   coreStrengths: [
     "Frames the problem with the customer before writing code, then builds the solution end to end",
     "Connects engineering decisions with product and revenue outcomes",

@@ -1,7 +1,7 @@
 const jobs = [
   {
     years: "2022 to 2026", company: "ExpressTech Systems", title: "Senior Software Engineer / Technical Lead",
-    text: "Led engineering on ExtendedForms and built Quzo.ai. Owned performance, two releases a month, a public API with webhooks, and the enterprise clients who called when something was wrong.",
+    text: "Led engineering on ExtendedForms and built Quzo.ai. Owned system design, code review, performance, automated tests, two releases a month, a public API with webhooks, and the enterprise clients who called when something was wrong.",
   },
   {
     years: "2018 to 2022", company: "HQ Infosystem", title: "Backend Developer",
@@ -14,9 +14,9 @@ const stack = [
   ["Interface", "React, Next.js, Vue.js, React Native, Tailwind CSS, Three.js, GSAP"],
   ["Backend", "Node.js, NestJS, Express, Laravel, REST, GraphQL, WebSockets"],
   ["Data", "PostgreSQL, MySQL, MongoDB, Redis, pgvector, DynamoDB"],
+  ["Cloud", "AWS, Docker, Kubernetes, CI/CD with GitHub Actions, NGINX, Kafka, RabbitMQ"],
+  ["Quality", "Jest, Cypress, Mocha, code review, Sentry, Datadog, Grafana, New Relic"],
   ["AI", "OpenAI, Claude, Gemini, RAG, AI agents, MCP, voice agents"],
-  ["Cloud", "AWS, Docker, NGINX, GitHub Actions, Kafka, RabbitMQ"],
-  ["Quality", "Jest, Cypress, Mocha, code review, production support"],
 ];
 
 const writing = [

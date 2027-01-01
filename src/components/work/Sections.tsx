@@ -32,7 +32,7 @@ export function Hello() {
           I led the product <Peek src="/images/extendedforms-live-c.webp" w={1262} h={676} href="#extendedforms" alt="ExtendedForms" /> that 400,000 people use, built an AI exam platform <Peek src="/images/quzo_exam_screen-c.webp" w={1290} h={768} href="#quzo" alt="Quzo.ai" /> from its first commit, and make AI agents <Peek src="/images/lazyxi-crew.webp" w={1440} h={860} href="#agents" alt="An agent from LazyXI" /> that know when to stop.
         </p>
         <div className="hello-side">
-          <p><b>Senior Software Engineer<br />AI Forward Deployed Engineer</b></p>
+          <p><b>Senior Software Engineer / Technical Lead<br />Full Stack</b></p>
           <p>Eight years. Surat, India. Available immediately.</p>
           <p className="row"><a className="button" href={downloads.resume.file} download={downloads.resume.filename}>Download résumé</a><Link href="#contact">Talk to me</Link></p>
           <p className="row"><Link href="#ask">Check me against your job post</Link></p>

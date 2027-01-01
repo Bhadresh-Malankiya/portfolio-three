@@ -18,7 +18,7 @@ const host = localFont({
 });
 
 const siteUrl = `https://${profile.site}`;
-const title = "Bhadresh Malankiya | Senior Software Engineer, AI Forward Deployed Engineer";
+const title = "Bhadresh Malankiya | Senior Software Engineer / Technical Lead, Full Stack";
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
@@ -59,7 +59,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 "@id": `${siteUrl}/#person`,
                 name: "Bhadresh Malankiya",
                 alternateName: profile.name,
-                jobTitle: ["Senior Software Engineer", "AI Forward Deployed Engineer"],
+                jobTitle: ["Senior Software Engineer", "Technical Lead"],
                 description: profile.summary,
                 url: siteUrl,
                 image: `${siteUrl}/images/portrait.webp`,

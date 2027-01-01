@@ -4,7 +4,7 @@ import { profile } from "@/data/profile";
 
 export const identity = {
   name: "Bhadresh Malankiya",
-  role: "Senior Software Engineer · AI Forward Deployed Engineer",
+  role: "Senior Software Engineer / Technical Lead, Full Stack",
   summary:
     "I build and lead SaaS products end to end: frontend, backend, AI features and deployment. Four years leading engineering on ExtendedForms.io (400K+ users) and building Quzo.ai from first commit to launch.",
   email: profile.email,
