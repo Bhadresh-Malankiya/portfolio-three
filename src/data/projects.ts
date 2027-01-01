@@ -291,8 +291,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "restaurant-marketplace",
-    name: "Restaurant marketplace",
+    slug: "kexy-restaurants",
+    name: "Kexy Restaurants",
     category: "SaaS",
     kind: "Client project",
     oneLiner:
@@ -302,11 +302,11 @@ export const projects: Project[] = [
     tech: ["CakePHP", "MySQL", "Redis", "Stripe Connect", "Twilio", "AWS"],
     metrics: [],
     narrative: [
-      "Vendor onboarding, split payments and payouts over Stripe Connect, and AdButler setup so distributors can run ads.",
+      "Vendor onboarding, split payments and payouts over Stripe Connect, and AdButler ads setup.",
     ],
-    role: "Backend and payments",
-    status: "Delivered",
-    images: [],
+    role: "Payments and integrations",
+    status: "Client project",
+    images: ["/images/kexy.png"],
   },
   {
     slug: "hey-buddy",
@@ -332,6 +332,24 @@ export const projects: Project[] = [
       "/images/heybuddy_4.png",
       "/images/heybuddy_5.jpeg",
     ],
+  },
+  {
+    slug: "rightful",
+    name: "Rightful",
+    category: "Legal Tech",
+    kind: "Client project",
+    oneLiner:
+      "Legal services platform for Australia, with real-time video consultations.",
+    motif: "legal",
+    featured: false,
+    tech: ["React.js", "TypeScript", "Python", "WebSocket", "Stripe"],
+    metrics: [],
+    narrative: [
+      "Most of the React front end, pixel perfect from the designs, and help with database design and the Python backend.",
+    ],
+    role: "React front end, with help on database and backend",
+    status: "Client project",
+    images: ["/images/rightful.png"],
   },
   {
     slug: "compassrt",

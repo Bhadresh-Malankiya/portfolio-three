@@ -297,6 +297,12 @@ const editorial: Record<string, Partial<PortfolioProject>> = {
       "This was client delivery for ZWOPR, combining a practical administration interface with its backend data workflows.",
     ],
   },
+  rightful: {
+    tech: ["React", "TypeScript", "WebSocket", "Stripe"],
+    narrative: [
+      "A lawyer platform for Australia. I built most of the React front end, pixel perfect from the designs, and helped the Python developer with database design and the backend.",
+    ],
+  },
 };
 
 const vocalxi: PortfolioProject = {
