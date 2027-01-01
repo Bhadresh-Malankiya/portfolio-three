@@ -315,7 +315,7 @@ const vocalxi: PortfolioProject = {
   featured: true,
   oneLiner: "A voice-first way to answer forms through a guided conversation.",
   role: "Product engineer · design, voice AI, backend and deployment",
-  status: "Browser voice live · Google Forms connector in staging",
+  status: "Working prototype · Google Forms connector in staging",
   tech: ["TypeScript", "Next.js", "Python", "PostgreSQL", "Claude"],
   metrics: [],
   problem:
