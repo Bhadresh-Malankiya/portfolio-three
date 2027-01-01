@@ -5,7 +5,7 @@ const jobs = [
   },
   {
     years: "2018 to 2022", company: "HQ Infosystem", title: "Backend Developer",
-    text: "Started in the backend and grew into full-stack client service work, from requirements to deployment. More than 15 web applications in education, logistics, finance and e-commerce, and APIs serving over 50K requests a day. Finished my engineering degree while working full time.",
+    text: "Started in the backend and grew into full-stack client service work, from requirements to deployment. More than 15 web applications in education, logistics, finance and e-commerce, and APIs serving over 50K requests a day. Part time and remote for the first year and a half, alongside my engineering degree.",
   },
 ];
 
@@ -28,7 +28,7 @@ const writing = [
 export default function Career() {
   return (
     <section id="experience" className="career" aria-labelledby="career-title">
-      <h2 id="career-title">Eight years, two companies</h2>
+      <h2 id="career-title">Experience since 2018</h2>
       <p className="career-lead">More ownership each time.</p>
       <ol className="jobs">
         {jobs.map(job => (

@@ -33,7 +33,7 @@ export function Hello() {
         </p>
         <div className="hello-side">
           <p><b>Senior Software Engineer / Technical Lead<br />Full Stack</b></p>
-          <p>Eight years. Surat, India. Available immediately.</p>
+          <p>Building web software since 2018. Surat, India. Available immediately.</p>
           <p className="row"><a className="button" href={downloads.resume.file} download={downloads.resume.filename}>Download résumé</a><Link href="#contact">Talk to me</Link></p>
           <p className="row"><Link href="#ask">Check me against your job post</Link></p>
         </div>

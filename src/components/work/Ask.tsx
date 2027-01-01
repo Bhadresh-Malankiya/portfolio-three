@@ -40,7 +40,7 @@ export default function Ask() {
           {answer.kind === "answer" && answer.lines.map(line => <p key={line.say} className="answer-line">{line.say} <Link href={line.href}>{line.source}</Link></p>)}
           {answer.kind === "unknown" && <p className="answer-line">Nothing I have published answers that, and I would rather not guess. <a href={whatsappHref} target="_blank" rel="noopener noreferrer">Ask me on WhatsApp</a></p>}
           {answer.kind === "job" && <>
-            <p className="answer-line"><b>{answer.have.length} of the {answer.have.length + answer.missing.length} skills</b> I recognise in this post are in my work.{answer.years > 0 && ` It asks for ${answer.years} years. I have eight.`}</p>
+            <p className="answer-line"><b>{answer.have.length} of the {answer.have.length + answer.missing.length} skills</b> I recognise in this post are in my work.{answer.years > 0 && ` It asks for ${answer.years} years. I have been building since 2018.`}</p>
             <ul className="match">{answer.have.map(s => <li key={s.name}><Link href={s.href!}>{s.name}</Link> <small>{s.at}</small></li>)}</ul>
             {answer.missing.length > 0 && <p className="answer-line">I would not claim {answer.missing.map(s => s.name).join(", ")}.</p>}
             <p><a className="button" href={downloads.resume.file} download={downloads.resume.filename}>Download résumé</a></p>
